@@ -189,3 +189,40 @@ class TestPipelinePerformance:
         assert increase < 100 * 1024 * 1024, (
             f"pipeline allocated {increase / 1024 / 1024:.1f} MB (limit 100 MB)"
         )
+
+
+@pytest.mark.unit
+class TestExportInMillimetres:
+    """The CSV and the JSON get millimetres; the metrics for the images stay in pixels.
+
+    A refactor on 2026-03-22 dropped the assignment of the converted rows,
+    so every calibrated CSV carried pixel values while it said scale_bar.
+    """
+
+    def _export(self, tmp_path, factor):
+        from unittest.mock import patch
+        from pylithics.image_processing import image_analysis
+        metrics = [{"parent": "p", "scar": "p", "surface_type": "Dorsal",
+                    "surface_feature": "Dorsal", "technical_length": 200.0,
+                    "technical_width": 100.0, "area": 20000.0, "image_id": "a.png"}]
+        saved = {}
+        with patch.object(image_analysis, "save_measurements_to_csv",
+                          lambda rows, path, **kw: saved.update(rows=rows, meta=kw)):
+            image_analysis._convert_and_export(
+                metrics, factor, str(tmp_path), "a.png", "scale_bar", 0.95)
+        return metrics, saved
+
+    def test_the_csv_rows_are_in_millimetres(self, tmp_path):
+        metrics, saved = self._export(tmp_path, 10.0)
+        row = saved["rows"][0]
+        assert row["technical_length"] == 20.0 and row["technical_width"] == 10.0
+        assert row["area"] == 200.0
+        assert saved["meta"]["calibration_metadata"]["pixels_per_mm"] == 10.0
+
+    def test_the_metrics_for_the_images_stay_in_pixels(self, tmp_path):
+        metrics, _ = self._export(tmp_path, 10.0)
+        assert metrics[0]["technical_length"] == 200.0
+
+    def test_without_a_scale_the_rows_stay_in_pixels(self, tmp_path):
+        _, saved = self._export(tmp_path, None)
+        assert saved["rows"][0]["technical_length"] == 200.0

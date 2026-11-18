@@ -12,6 +12,61 @@
 
 <p align="center"><a href="https://github.com/alan-turing-institute/Palaeoanalytics/releases/latest"><img src="https://img.shields.io/github/v/release/alan-turing-institute/Palaeoanalytics?label=latest%20release&color=0f6e7a" alt="Latest release"></a></p>
 
+PyLithics changes drawings of stone tools into measurements. Give it a PDF of
+plates or a folder of scans. It cuts out each artefact and measures each surface,
+scar and flaking arrow, in millimetres.
+
+# From plates to data
+
+![A page of plates, the crops that pylithics-pages cuts from it, and the labelled result of the pylithics analysis](docs/assets/images/readme/plates_to_data.png)
+
+1. **A page of plates.** A page from a PDF or a scan, with the drawings, a scale bar and a label.
+2. **`pylithics-pages`** finds each artefact and the scale bar on the page. It writes one
+   image for each artefact, hides the page text, and writes `meta_data.csv`.
+3. **`pylithics`** finds the surfaces and the scars, reads the flaking arrows, and measures
+   each item. The results go to one CSV file, with one labelled image for each artefact.
+
+# How it works
+
+```mermaid
+flowchart LR
+    A["PDF or scans<br/>of plates"] --> B["pylithics-pages"]
+    B --> C["images/ and scales/<br/>meta_data.csv"]
+    C --> D["pylithics"]
+    D --> E["processed_metrics.csv<br/>labelled images<br/>review.csv"]
+    E --> F["Dashboard<br/>(--explore)"]
+    G["Your own scans<br/>and meta_data.csv"] --> D
+```
+
+If you already have one image for each artefact, start at `pylithics`.
+
+# Features
+
+| Feature | What it gives you |
+|---|---|
+| **Plates and PDFs** | Cuts each artefact and each scale bar from a page. Reads the figure numbers to name the crops. |
+| **Clean crops** | Hides captions, page headings and other labels in each crop, so that they are not measured. |
+| **Scale calibration** | Measures the scale bar, without its caption. All sizes are in millimetres. |
+| **Surfaces** | Finds the dorsal, ventral, platform and lateral views. The face with more scars is the dorsal face. |
+| **Scars** | The outline, area, shape and complexity of each scar. |
+| **Flaking arrows** | The direction of each removal, in compass degrees. |
+| **Cortex** | From stippling, or from a letter C that the illustrator drew. |
+| **Symmetry and shape** | Symmetry scores, aspect ratio and lateral convexity. |
+| **Voronoi and convex hull** | The spatial layout of the scars, as one image or as two. |
+| **Dashboard and review** | Charts of the assemblage, a list of the items to examine, and export to HTML, PDF or CSV. |
+
+# Dashboard
+
+Add `--explore` to a run, or give it a results folder, to open the dashboard in your browser.
+
+<p align="center">
+  <img src="docs/assets/images/readme/dash_overview.png" alt="The dashboard Overview page: counts for the run and a status for each check" width="49%">
+  <img src="docs/assets/images/readme/dash_review.png" alt="The dashboard Review page: what each check means, what to do, and the items with their reasons" width="49%">
+</p>
+
+The **Overview** gives the counts for the run and a status for each check. The **Review**
+page tells you what to examine, why, and what to do.
+
 # Quick start
 
 ```bash
@@ -20,6 +75,18 @@ git clone https://github.com/alan-turing-institute/Palaeoanalytics.git
 cd Palaeoanalytics
 pip install .
 pylithics
+```
+
+```bash
+# From a PDF of plates
+# Install the PDF reader and the text reader one time
+pip install '.[pdf,ocr]'
+pip install --no-deps 'rapidocr_onnxruntime>=1.3,<2'
+# 1. Put the PDF in my_project/pages/
+pylithics-pages --data_dir my_project
+# 2. Type the length of each scale bar, in mm, in my_project/meta_data.csv
+# 3. Analyse, then open the dashboard
+pylithics --data_dir my_project --explore
 ```
 
 ```bash

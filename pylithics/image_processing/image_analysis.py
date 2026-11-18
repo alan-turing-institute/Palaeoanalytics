@@ -546,9 +546,12 @@ def _convert_and_export(
     scale_confidence : float or None
         Scale detection confidence.
     """
+    # The files get millimetres; ``metrics`` stays in pixels for the images
+    # drawn after this step. The conversion returns new rows: keep them.
+    rows = metrics
     if conversion_factor and conversion_factor != 1.0:
         try:
-            convert_metrics_to_real_world(metrics, conversion_factor)
+            rows = convert_metrics_to_real_world(metrics, conversion_factor)
             logging.debug(
                 f"Converted to mm using factor: "
                 f"{conversion_factor:.3f}"
@@ -577,7 +580,7 @@ def _convert_and_export(
             output_dir, "processed_metrics.csv",
         )
         save_measurements_to_csv(
-            metrics, final_csv_path, append=True,
+            rows, final_csv_path, append=True,
             calibration_metadata=calibration_metadata
         )
     except _STAGE_ERRORS:
@@ -590,7 +593,7 @@ def _convert_and_export(
                 output_dir, "json", f"{image_stem}.json"
             )
             save_measurements_to_json(
-                metrics, json_path, calibration_metadata,
+                rows, json_path, calibration_metadata,
             )
         except _STAGE_ERRORS:
             logging.exception("Error saving per-lithic JSON")
