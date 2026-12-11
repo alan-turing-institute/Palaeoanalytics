@@ -568,3 +568,29 @@ class TestRunTime:
         assert name.ratio == 1 and name.overflow == "ellipsis"      # the file name gives way
         for timer in (columns[2], columns[5]):
             assert timer.get_table_column().no_wrap and timer.get_table_column().ratio is None
+
+
+@pytest.mark.unit
+class TestDocsOption:
+    """--docs starts the MkDocs server after a plain pip install, from any folder."""
+
+    def test_the_documentation_is_found_from_another_folder(self, tmp_path, monkeypatch):
+        import pylithics.app as app
+        monkeypatch.chdir(tmp_path)
+        config = app.find_docs_config()
+        assert config is not None and os.path.isfile(config)
+
+    def test_the_server_runs_with_this_python_and_that_config(self, tmp_path, monkeypatch):
+        import sys
+        import pylithics.app as app
+        ran = []
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr(app.subprocess, 'run', lambda cmd, **k: ran.append(cmd))
+        app.launch_docs_server()
+        assert ran[0][:4] == [sys.executable, '-m', 'mkdocs', 'serve']
+        assert ran[0][-1] == app.find_docs_config()
+
+    def test_mkdocs_and_its_theme_are_installed(self):
+        import importlib
+        for name in ('mkdocs', 'material', 'pymdownx'):
+            importlib.import_module(name)

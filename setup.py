@@ -98,6 +98,8 @@ setup(
             "pyflakes>=3.0",
             "pydocstyle>=6.0",
         ],
+        # The documentation tools are now standard dependencies
+        # (requirements.txt). The extra stays so that "pip install .[docs]" works.
         "docs": [
             "mkdocs>=1.5.0",
             "mkdocs-material>=9.0.0",

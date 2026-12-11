@@ -154,7 +154,8 @@ correct a page:
   3. Add one row for the page to corrections.csv. Columns:
        page_id   the page file name with its extension (for a PDF, the
                  rendered PNG, for example report_p004.png)
-       join      boxes to join: 1+2. Several pairs: 1+2 5+6
+       join      boxes to join: 1+2. Several pairs: 1+2 5+6. A space
+                 next to + is permitted: 1 + 2 is the same as 1+2.
        split     one box to cut at its widest empty column: 3
        expect    the number of artefacts on the page. The command
                  changes its distances to get this number. 0 means

@@ -118,6 +118,7 @@ from pylithics.image_processing.modules.voronoi_analysis import parse_voronoi_ki
 from pylithics.image_processing.modules.scale_calibration import get_calibration_factor
 
 
+
 _IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.tif', '.tiff', '.bmp')
 
 
@@ -1675,7 +1676,7 @@ def _add_help_args(parser: argparse.ArgumentParser) -> None:
     )
     group.add_argument(
         '--docs', action='store_true',
-        help='Start the documentation server (http://127.0.0.1:8000).'
+        help='Start the documentation server (http://127.0.0.1:8000/Palaeoanalytics/).'
     )
 
 
@@ -1808,30 +1809,53 @@ def show_troubleshooting_help() -> None:
     """)
 
 
+def find_docs_config() -> Optional[str]:
+    """
+    Return the path of the PyLithics ``mkdocs.yml``, or None.
+
+    ``pip install .`` records the folder it installed from in
+    ``_source_path.txt``, so the documentation is found from any folder.
+    Then the current folder and its parents are searched.
+    """
+    folders = []
+    source_file = os.path.join(os.path.dirname(__file__), '_source_path.txt')
+    if os.path.isfile(source_file):
+        with open(source_file, encoding='utf-8') as handle:
+            folders.append(handle.read().strip())
+    folder = os.getcwd()
+    while True:
+        folders.append(folder)
+        parent = os.path.dirname(folder)
+        if parent == folder:
+            break
+        folder = parent
+    for folder in folders:
+        path = os.path.join(folder, 'mkdocs.yml')
+        if folder and os.path.isfile(path) and os.path.isdir(os.path.join(folder, 'docs')):
+            return path
+    return None
+
+
 def launch_docs_server() -> None:
-    """Launch the MkDocs development server."""
+    """Start the MkDocs server for the PyLithics documentation. pip install . installs MkDocs."""
+    config = find_docs_config()
+    if config is None:
+        print("Error: PyLithics cannot find its documentation (mkdocs.yml).")
+        print("Start the command in the PyLithics folder, or install PyLithics again "
+              "from that folder: pip install .")
+        sys.exit(1)
+    print("\nStarting the documentation server...")
+    print("URL: http://127.0.0.1:8000/Palaeoanalytics/")
+    print("Push Ctrl+C to stop the server.\n")
     try:
-        print("\nStarting the documentation server...")
-        print("URL: http://127.0.0.1:8000/Palaeoanalytics/")
-        print("Push Ctrl+C to stop the server.\n")
-
-        try:
-            subprocess.run(
-                ['mkdocs', '--version'],
-                capture_output=True, check=True
-            )
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            print("Error: MkDocs is not installed.")
-            print("Install it with: pip install mkdocs mkdocs-material")
-            sys.exit(1)
-
-        subprocess.run(['mkdocs', 'serve'])
-
+        subprocess.run([sys.executable, '-m', 'mkdocs', 'serve', '-f', config], check=True)
     except KeyboardInterrupt:
         print("\nThe documentation server stopped.")
-    except OSError as e:
-        print(f"Error when the documentation server started: {e}")
+    except subprocess.CalledProcessError:
+        print("Error: the documentation server did not start. Install PyLithics again: "
+              "pip install .")
         sys.exit(1)
+
 
 def _apply_config_overrides(
     app: 'PyLithicsApplication',

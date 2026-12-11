@@ -462,7 +462,7 @@ The columns:
 | Column | Value |
 |---|---|
 | `page_id` | The page file name with its extension. For a PDF, the rendered PNG, for example `report_p004.png`. |
-| `join` | The boxes to merge, with a plus: `1+2`. For several pairs: `1+2 5+6`. |
+| `join` | The boxes to merge, with a plus: `1+2`. For several pairs: `1+2 5+6`. A space next to the plus is permitted: `1 + 2` is the same as `1+2`. |
 | `split` | One box to cut at its widest empty column: `3`. |
 | `expect` | The number of artefacts on the page. The command changes its distances to get this number. For a page, use `join` or `expect`, not the two. `0` means that the page holds no artefacts. The command cuts nothing from the page and removes its crops from an earlier run. The manifest keeps a `skipped` row for the page. Use `0` for the title page, a map or a text page of a PDF. |
 

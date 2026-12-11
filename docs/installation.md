@@ -270,19 +270,20 @@ git pull origin main
 pip install .
 ```
 
-## Build the documentation on your computer
+## Open the documentation on your computer
 
-The PyLithics installation includes the documentation tools. To build
-the documentation and show it in your browser:
+To start the documentation server:
 
 ```bash
-# The documentation is at http://127.0.0.1:8000
 pylithics --docs
 ```
 
+Open <http://127.0.0.1:8000/Palaeoanalytics/> in your browser. Push
+Ctrl+C to stop the server. The command works in any folder.
+
 !!! tip "Documentation tools"
-    The PyLithics installation includes MkDocs and its dependencies. No
-    other installation is necessary.
+    `pip install .` installs MkDocs and its theme. No other installation
+    is necessary.
 
 ## Installation problems
 

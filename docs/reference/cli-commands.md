@@ -325,7 +325,7 @@ data_export:
 | `--help-config` | Show the documentation of the configuration file |
 | `--help-examples` | Show examples of use |
 | `--help-troubleshooting` | Show common problems and their procedures |
-| `--docs` | Start the documentation server at <http://127.0.0.1:8000> |
+| `--docs` | Start the documentation server at <http://127.0.0.1:8000/Palaeoanalytics/> |
 
 ```bash
 pylithics --help

@@ -5,6 +5,16 @@ All notable changes to PyLithics are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- `corrections.csv`: a join with spaces next to the plus sign, such as `1 + 2`, is
+  now read as `1+2`. Before, the command did not use the row and wrote a warning.
+- `pylithics --docs` failed after `pip install .` with "MkDocs is not installed".
+  MkDocs, its theme and its Markdown extensions are now standard dependencies, and
+  `--docs` finds the documentation from any folder, so the server starts with no other
+  installation.
+
 ## [2.0.0] - 2026-12-11
 
 Major rewrite. PyLithics 2.0 introduces an interactive Streamlit dashboard, a

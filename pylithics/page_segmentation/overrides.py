@@ -15,7 +15,8 @@ Corrections CSV format::
     plate_021.jpg,7,,2
 
 - ``expect``  target artefact count; grouping distances are swept to reach it
-- ``join``    merge boxes by debug-image index, e.g. ``3+4`` or ``3+4 7+8``
+- ``join``    merge boxes by debug-image index, e.g. ``3+4`` or ``3+4 7+8``;
+              spaces next to ``+`` are allowed (``3 + 4``)
 - ``split``   cut a box at its widest ink-free column, e.g. ``2`` or ``2 5``
 
 Indices refer to the numbering drawn on the debug image of a default
@@ -26,6 +27,7 @@ the corrections, re-run.
 import csv
 import logging
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -174,7 +176,9 @@ def _parse_row(row: Dict[str, str], page_id: str) -> PageOverride:
                 "The expect value '%s' for %s is not a number; not used", expect, page_id
             )
 
-    for spec in (row.get('join') or '').split():
+    # "1 + 2" is "1+2": a space next to a plus sign joins, a space between groups separates.
+    join = re.sub(r'\s*\+\s*', '+', (row.get('join') or '').strip())
+    for spec in join.split():
         indices = _parse_indices(spec.split('+'), page_id, 'join')
         if len(indices) > 1:
             override.joins.append(indices)

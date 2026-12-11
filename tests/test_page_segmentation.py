@@ -1364,6 +1364,15 @@ class TestOverrides:
         assert loaded["b.png"].joins == [[3, 4], [7, 8]]
         assert loaded["c.png"].splits == [2, 5]
 
+    def test_spaces_next_to_a_plus_sign_are_allowed(self, tmp_path):
+        """A row typed by hand, as a spreadsheet saves it: CRLF, spaces around + and the name."""
+        path = tmp_path / "corrections.csv"
+        path.write_bytes(b"page_id,expect,join,split\r\n   a.png,,1 + 2,\r\n"
+                         b"b.png,,3 +4  7+ 8 + 9,\r\n")
+        loaded = overrides_module.load_overrides(str(path))
+        assert loaded["a.png"].joins == [[1, 2]]
+        assert loaded["b.png"].joins == [[3, 4], [7, 8, 9]]
+
     def test_empty_rows_are_dropped(self, tmp_path):
         path = self._write(tmp_path, "a.png,,,\n")
         assert overrides_module.load_overrides(path) == {}
