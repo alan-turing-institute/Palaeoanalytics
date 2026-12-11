@@ -1022,7 +1022,7 @@ def _add_output_args(parser: argparse.ArgumentParser) -> None:
         default=None,
         help='Read the identifier printed next to each lithic and name '
              'the crop {page}_figure_{label}.png. This is the default. '
-             'RapidOCR is necessary. See the installation page.'
+             'pip install . installs the text reader (RapidOCR).'
     )
     group.add_argument(
         '--no_read_labels', dest='read_labels', action='store_false',

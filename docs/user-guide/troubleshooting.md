@@ -41,9 +41,8 @@ pip install --upgrade pip
 # Install with full output to see the cause
 pip install . -v
 
-# If OpenCV is the cause, install the contrib build first.
-# Only the contrib build has the upscaling module (dnn_superres).
-pip install "opencv-contrib-python-headless>=4.8.0"
+# If OpenCV is the cause, remove every OpenCV build, then install again.
+pip uninstall opencv-python opencv-python-headless opencv-contrib-python opencv-contrib-python-headless
 pip install .
 ```
 
@@ -225,10 +224,10 @@ pylithics --data_dir ./data --disable_cortex_detection
 
 **Problem**: A scar with the letter C is not cortex, or PyLithics incorrectly marks a scar with a letter as cortex
 
-**Cause**: Some illustrators mark a cortex scar with the letter C. PyLithics reads each small mark inside a scar with RapidOCR. A scar is cortex when a mark reads as one of the letters in `cortex_detection.letter.letters` (default `C`) at a confidence of 0.8 or more. The column `cortex_source` says `letter` for these scars. Without RapidOCR, PyLithics does not read the letter, and the log tells you this one time
+**Cause**: Some illustrators mark a cortex scar with the letter C. PyLithics reads each small mark inside a scar with RapidOCR. A scar is cortex when a mark reads as one of the letters in `cortex_detection.letter.letters` (default `C`) at a confidence of 0.8 or more. The column `cortex_source` says `letter` for these scars. If the text reader is missing, PyLithics does not read the letter, and the log tells you this one time
 **Procedure**:
 
-1. To read the letter, install the reader: `pip install '.[ocr]'`.
+1. If the log says that the text reader is missing, install PyLithics again: `pip install .`.
 2. To add a letter that your illustrator used, set `letters: ["C", "K"]` under `cortex_detection.letter` in `config.yaml`.
 3. To stop the letter test, run `pylithics --data_dir ./data --no_cortex_letter`.
 
@@ -392,12 +391,13 @@ The dashboard's Review page and `results/review.csv` use these checks. Each row 
 **OpenCV does not install**:
 
 ```bash
-# Use the headless contrib build (no GUI, with the upscaling module)
-pip install opencv-contrib-python-headless
+# Remove every OpenCV build, then install PyLithics again
+pip uninstall opencv-python opencv-python-headless opencv-contrib-python opencv-contrib-python-headless
+pip install .
 ```
 
-Do not install `opencv-python` or `opencv-python-headless` beside it.
-Those builds have no `dnn_superres` module, and the upscaler stops.
+PyLithics uses `opencv-python-headless`. Do not install a second OpenCV
+build beside it: two builds share one `cv2` folder and break it.
 
 **PyLithics is slow on an Apple Silicon Mac**:
 

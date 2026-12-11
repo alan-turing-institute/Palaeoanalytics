@@ -31,14 +31,24 @@ def _plate():
     return _page(gray), raw, [(100, 40, 503, 143), (230, 250, 620, 580)]
 
 
+class _Output:
+    """The reader's result: line corners, texts and scores, or None for each when empty."""
+
+    def __init__(self, lines):
+        self.boxes = [points for points, _, _ in lines] or None
+        self.txts = tuple(text for _, text, _ in lines) or None
+        self.scores = tuple(score for _, _, score in lines) or None
+
+
 class _Engine:
-    """A stand-in for RapidOCR: returns the lines it was told to, in image pixels."""
+    """A stand-in for the text reader: returns the lines it was told to, in image pixels."""
 
     def __init__(self, answer):
         self.answer = answer          # function(image) -> list of (points, text, score)
 
-    def __call__(self, image):
-        return self.answer(image), None
+    def __call__(self, image, use_det=True, use_cls=True, use_rec=True):
+        assert use_det, "a box is read with the text detector"
+        return _Output(self.answer(image))
 
 
 def _whole_image(text, score=0.95):

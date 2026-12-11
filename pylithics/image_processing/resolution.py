@@ -14,11 +14,12 @@ the factor is provenance, nothing more.
 The rule, for every caller: detect at working resolution, measure in
 source coordinates. Never downscale.
 
-Ported from lithic_editor ``processing/resolution.py``. The skeleton
-comes from ``cv2.ximgproc.thinning`` rather than scikit-image, so the
-package needs the OpenCV contrib build and nothing else new. The
-neural models (ESPCN, FSRCNN) are bundled under ``pylithics/models``;
-see the NOTICE file there.
+Ported from lithic_editor ``processing/resolution.py``. The skeleton is
+the Zhang-Suen thinning, written here in NumPy (the same result as
+``cv2.ximgproc.thinning``, pixel for pixel), and the neural models
+(ESPCN, FSRCNN, bundled under ``pylithics/models``; see the NOTICE file
+there) run through OpenCV's standard ``dnn`` module. So the package
+needs only the standard OpenCV build, ``opencv-python-headless``.
 """
 
 import logging
@@ -51,7 +52,7 @@ _models: Dict[Tuple[str, int], object] = {}
 
 
 class UpscalingUnavailable(RuntimeError):
-    """The contrib build of OpenCV or a bundled model file is missing."""
+    """A bundled model file is missing, or OpenCV cannot read it."""
 
 
 @dataclass(frozen=True)
@@ -117,7 +118,7 @@ def measure_line_geometry(gray: np.ndarray, dot_extent: float = 4.0) -> LineGeom
     ink = binarize(gray)
     if not ink.any():
         return LineGeometry(math.nan, math.nan, 0.0)
-    skeleton = cv2.ximgproc.thinning(ink.astype(np.uint8) * 255) > 0
+    skeleton = thin(ink)
     if skeleton.any():
         half_widths = cv2.distanceTransform(ink.astype(np.uint8), cv2.DIST_L2, 3)[skeleton]
         stroke_width = max(1.0, 2.0 * float(np.median(half_widths)) - 1.0)
@@ -190,14 +191,17 @@ def upscale(gray: np.ndarray, factor: int, model: str = 'espcn') -> np.ndarray:
     Raises
     ------
     UpscalingUnavailable
-        When OpenCV has no ``dnn_superres`` (the contrib build is not
-        installed) or the model file is missing.
+        When the model file is missing or OpenCV cannot read it.
     """
     if factor == 1:
         return gray
-    engine = _load_model(model, factor)
-    colour = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)      # the models take 3 channels
-    return cv2.cvtColor(engine.upsample(colour), cv2.COLOR_BGR2GRAY)
+    net = _load_model(model, factor)
+    # The models enlarge the brightness (Y) channel, scaled to 0-1. For a
+    # grayscale image that is the image itself: the same pixels as OpenCV
+    # contrib's dnn_superres, which converts to YCrCb and back.
+    net.setInput((gray.astype(np.float32) / 255.0)[None, None])
+    enlarged = net.forward()[0, 0]
+    return np.clip(np.round(enlarged * 255.0), 0, 255).astype(np.uint8)
 
 
 def _load_model(model: str, factor: int):
@@ -207,21 +211,129 @@ def _load_model(model: str, factor: int):
         return _models[key]
     if model not in SUPPORTED_MODELS:
         raise ValueError(f"Unknown upscaling model '{model}'; use one of {SUPPORTED_MODELS}")
-    if not hasattr(cv2, 'dnn_superres'):
-        raise UpscalingUnavailable(
-            "OpenCV has no dnn_superres module. Install the contrib build: "
-            "pip uninstall opencv-python-headless && "
-            "pip install opencv-contrib-python-headless"
-        )
     path = os.path.join(MODELS_DIR, f'{model.upper()}_x{factor}.pb')
     if not os.path.isfile(path):
         raise UpscalingUnavailable(f'Model file missing: {path}')
-    engine = cv2.dnn_superres.DnnSuperResImpl_create()
-    engine.readModel(path)
-    engine.setModel(model, factor)
-    _models[key] = engine
+    _register_depth_to_space()
+    try:
+        net = cv2.dnn.readNetFromTensorflow(path)
+    except cv2.error as exc:
+        raise UpscalingUnavailable(f'OpenCV cannot read the model {path}: {exc}') from exc
+    _models[key] = net
     logging.debug('Loaded %s x%d from %s', model.upper(), factor, path)
-    return engine
+    return net
+
+
+class _DepthToSpace:
+    """
+    The models' last step: each block of r*r channels becomes an r by r patch of pixels.
+
+    OpenCV's standard build has no working layer for this step (4.10 has
+    none, 4.11 asks for a parameter the model files do not carry); the
+    contrib build registered its own. This is the same rearrangement, in
+    TensorFlow's channel order, registered with ``cv2.dnn_registerLayer``.
+    """
+
+    def __init__(self, params, blobs):
+        self.block = 1
+
+    def getMemoryShapes(self, inputs):
+        n, channels, height, width = inputs[0]
+        self.block = int(round(math.sqrt(channels)))
+        return [[n, channels // (self.block * self.block), height * self.block,
+                 width * self.block]]
+
+    def forward(self, inputs):
+        x = inputs[0]
+        n, channels, height, width = x.shape
+        r = self.block
+        out = channels // (r * r)
+        x = x.reshape(n, r, r, out, height, width).transpose(0, 3, 4, 1, 5, 2)
+        return [np.ascontiguousarray(x.reshape(n, out, height * r, width * r))]
+
+
+def _register_depth_to_space() -> None:
+    """Register the depth-to-space layer once, in place of OpenCV's own."""
+    if not getattr(_register_depth_to_space, 'done', False):
+        cv2.dnn_registerLayer('DepthToSpace', _DepthToSpace)
+        _register_depth_to_space.done = True
+
+
+### THINNING ###
+
+def thin(ink: np.ndarray) -> np.ndarray:
+    """
+    Return the one-pixel skeleton of a binary image (Zhang-Suen thinning).
+
+    The same result as OpenCV contrib's ``cv2.ximgproc.thinning`` with its
+    default method, pixel for pixel. Each sub-iteration looks up its rule
+    for the eight neighbours in a table of 256, and looks only at the box
+    around the pixels that changed in the last full iteration: a pixel
+    whose neighbours did not change gets the same answer as before.
+    """
+    rows, cols = np.nonzero(ink)
+    skeleton = np.zeros(ink.shape, bool)
+    if rows.size == 0:
+        return skeleton
+    top, bottom, left, right = rows.min(), rows.max() + 1, cols.min(), cols.max() + 1
+    img = np.pad((ink[top:bottom, left:right] > 0).astype(np.uint8), 2)
+    window = (1, img.shape[0] - 1, 1, img.shape[1] - 1)
+    while window is not None:
+        changed = [_thinning_pass(img, step, window) for step in (0, 1)]
+        boxes = [box for box in changed if box is not None]
+        window = None if not boxes else _grown(boxes, img.shape)
+    skeleton[top:bottom, left:right] = img[2:-2, 2:-2] > 0
+    return skeleton
+
+
+def _zhang_suen_table(step: int) -> np.ndarray:
+    """
+    Return, for each of the 256 neighbourhoods, whether a pixel there is removed.
+
+    Bit k of the index is neighbour P(k+2), clockwise from north: P2 N,
+    P3 NE, P4 E, P5 SE, P6 S, P7 SW, P8 W, P9 NW.
+    """
+    table = np.zeros(256, bool)
+    for code in range(256):
+        p = [(code >> k) & 1 for k in range(8)]         # P2 .. P9
+        neighbours = sum(p)
+        rises = sum(1 for k in range(8) if p[k] == 0 and p[(k + 1) % 8] == 1)
+        p2, p4, p6, p8 = p[0], p[2], p[4], p[6]
+        if step == 0:
+            side = p2 * p4 * p6 == 0 and p4 * p6 * p8 == 0
+        else:
+            side = p2 * p4 * p8 == 0 and p2 * p6 * p8 == 0
+        table[code] = 2 <= neighbours <= 6 and rises == 1 and side
+    return table
+
+
+_THINNING_TABLES = (_zhang_suen_table(0), _zhang_suen_table(1))
+# (row, column) offset of each neighbour, P2 .. P9, matching the table's bits.
+_NEIGHBOURS = ((-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1))
+
+
+def _thinning_pass(img: np.ndarray, step: int, window) -> "tuple | None":
+    """Run one sub-iteration inside the window; return the box of the removed pixels, or None."""
+    r0, r1, c0, c1 = window
+    code = np.zeros((r1 - r0, c1 - c0), np.uint8)
+    for bit, (dr, dc) in enumerate(_NEIGHBOURS):
+        code |= img[r0 + dr:r1 + dr, c0 + dc:c1 + dc] << bit
+    centre = img[r0:r1, c0:c1]
+    remove = (centre == 1) & _THINNING_TABLES[step][code]
+    if not remove.any():
+        return None
+    centre[remove] = 0
+    rr, cc = np.nonzero(remove)
+    return (r0 + rr.min(), r0 + rr.max() + 1, c0 + cc.min(), c0 + cc.max() + 1)
+
+
+def _grown(boxes, shape) -> tuple:
+    """Return the box around the changed boxes, grown by two pixels and kept off the border."""
+    r0 = max(min(b[0] for b in boxes) - 2, 1)
+    r1 = min(max(b[1] for b in boxes) + 2, shape[0] - 1)
+    c0 = max(min(b[2] for b in boxes) - 2, 1)
+    c1 = min(max(b[3] for b in boxes) + 2, shape[1] - 1)
+    return (r0, r1, c0, c1)
 
 
 ### RESTORE ###
@@ -252,7 +364,7 @@ def working_copy(gray: np.ndarray, settings: Dict, image_name: str = '') -> Work
 
     With the feature off, or when no upscaling is needed, the image
     comes back unchanged at factor 1. When upscaling is needed but not
-    possible (no contrib build, no model), the error is logged once per
+    possible (a model is missing or unreadable), the error is logged once per
     run and the image comes back at factor 1, so a run never stops for
     this and the manifest records what happened.
     """

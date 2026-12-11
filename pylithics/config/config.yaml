@@ -83,7 +83,7 @@ working_resolution:
   # source pixel grid. Saved crops, DPI tags and every measurement stay
   # at the source size. The factor is recorded (pages_manifest.csv
   # upscale_factor, meta_data.csv flag low_resolution, the analysis CSV
-  # and JSON). Never downscales. Needs opencv-contrib-python-headless.
+  # and JSON). Never downscales. Runs in OpenCV's standard dnn module.
   enabled: true
   model: espcn               # espcn (fast) or fsrcnn
   max_factor: 4

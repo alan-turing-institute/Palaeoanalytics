@@ -23,6 +23,7 @@ import cv2
 import numpy as np
 
 from ..image_processing.resolution import WorkingCopy
+from ..ocr import read_lines
 from .detection import PageImage
 from .geometry import BBox
 from .identifiers import _load_engine
@@ -63,7 +64,7 @@ def find_text_boxes(
     ``text_boxes`` section. Its ``min_confidence`` is higher than the
     identifier reader's: a whole line of print reads near 1, while a
     small drawing misread as a glyph reads at 0.6 to 0.7, and that line
-    would cover most of the drawing's ink. Without RapidOCR the list is
+    would cover most of the drawing's ink. Without the text reader the list is
     empty and the absence is reported once by the reader.
     """
     if not config.get('enabled', True) or not boxes:
@@ -96,9 +97,8 @@ def read_box(
 ) -> List[Line]:
     """Read one box with the engine; return its confident lines in box pixels."""
     image, scale, origin = box_image(page, box, working)
-    result, _ = engine(image)
     lines = []
-    for points, text, score in result or []:
+    for points, text, score in read_lines(engine, image):
         clean = re.sub(r'[^0-9A-Za-z]', '', str(text))
         if not clean or float(score) < floor:
             continue

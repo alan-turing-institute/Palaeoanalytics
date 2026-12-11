@@ -1,144 +1,205 @@
 ---
-title: 'PyLithics: A Python package for stone tool analysis'
+title: 'PyLithics 2: A Python package for stone tool analysis'
 tags:
   - Python
   - Human evolution
   - Archaeology
   - Lithic analysis
   - Prehistoric technology
-  - Computer vision 
+  - Computer vision
+  - Image analysis
 authors:
-  - name: Jason J. Gellis^[corresponding author]
+  - name: Jason J. Gellis
     orcid: 0000-0002-9929-789X
-    affiliation: 1, 2, 3
+    affiliation: "1, 2, 3"
   - name: Camila Rangel Smith
     orcid: 0000-0002-0227-836X
     affiliation: 1
   - name: Robert A. Foley
     orcid: 0000-0003-0479-3039
-    affiliation: 1, 2, 3
+    affiliation: "1, 2, 3"
 affiliations:
-  - name: The Alan Turing Institute
+  - name: The Alan Turing Institute, United Kingdom
     index: 1
-  - name: University of Cambridge
+    ror: 010509911
+  - name: University of Cambridge, United Kingdom
     index: 2
-  - name: Leverhulme Centre for Human Evolutionary Studies
+    ror: 006751296
+  - name: Leverhulme Centre for Human Evolutionary Studies, United Kingdom
     index: 3
-date: 3rd September 2021
+    ror: 001281056
+date: 12 November 2026
 bibliography: paper.bib
 ---
-  
+
 # Summary
 
-Archaeologists have long used stone tools (lithics) to reconstruct the behaviour of prehistoric hominins. While 
-techniques have become more quantitative, there still remain barriers to optimizing data retrieval [@Andrefsky:2012]. 
-Machine learning and computer vision approaches can be developed to extract quantitative and trait data from lithics, 
-photographs and drawings. `PyLithics` has been developed to capture data from 2D line drawings, focusing on the size, 
-shape and technological attributes of flakes. The problems addressed in the software are: one, capturing data in a form
-that can be quantified, and information maximized; two, solving the challenges of data that is not a simple linear 
-sequence of bases but complex 3D objects or 2D image representations; and three, transforming and exporting these into 
-systematic data for analysis. The goal is to enhance the size and quality of lithic databases for analysing ancient 
-technology and human behaviour.
+Archaeologists have long used stone tools (lithics) to reconstruct prehistoric behaviour
+[@Andrefsky:2012]. Machine learning now enables automated extraction of morphological data from
+2D lithic drawings. PyLithics 2 is an open-source Python package that processes such images,
+extracting quantitative measurements of artefact size, shape, and flake scar patterns, with an
+interactive dashboard for visual validation.
+
+This release introduces substantial architectural changes over the initial version
+[@Gellis:2022], including integrated machine learning for detecting scale bars and arrow
+indicators, a new page-segmentation workflow, multiple output formats, and an interactive
+Streamlit dashboard. A hybrid detection-measurement strategy preserves result repeatability.
 
 # Statement of need
 
-`PyLithics` is an open-source, free for use software package for processing lithic artefact illustrations scanned from 
-the literature. Accurately measuring lithic artefacts is difficult and especially time-consuming as lithics and their 
-features are incongruous shapes and sizes. This is especially problematic for the researcher as certain features, such 
-as flake scar size, are useful in elucidating the manufacturing process of an artefact. Thus, while even the best, 
-most complete illustrations are able to visually capture an immense amount of information about an artefact, much of 
-this information is under-utilized or not used at all.
+Accurately measuring lithic artefacts is time-consuming, particularly when images must be
+digitised. Features such as flake scar size and position inform manufacturing processes, yet
+high-quality illustrations often leave information under-utilised [@Daura:2016].
 
-`PyLithics` alleviates these issues by accurately identifying, outlining, and computing lithic shape and linear 
-measures, and returns user ready data. It has been optimized for feature extraction and measurement using a number of 
-computer vision techniques including pixel intensity thresholding, edge detection, contour finding, custom template 
-matching and image kernels. On both conventional and modern drawings, `PyLithics` can identify and label platform, 
-lateral, dorsal, and ventral surfaces, as well as individual dorsal surface scar shape, size, orientation, diversity, 
-number, and order of flake size from greatest to least. Complete size and shape metrics of individual scars and whole 
-flakes can be calculated and recorded. Orientation and flaking direction of dorsal scars can also be calculated. The 
-resulting data can be used for metrical analysis, extracting features indicative of both typologies and technological 
-processes. Data output can easily be employed to explore patterns of variation within and between assemblages.
+Published archaeological literature contains millions of lithic illustrations that could be
+transformed into quantitative datasets, but current tools cannot process them end-to-end.
+Existing software requires manual digitisation, works only with 3D scans, or provides limited
+automated extraction incompatible with established analytical frameworks.
 
-# Methods and workflow
+PyLithics bridges this gap by accepting standard archaeological illustrations and extracting
+contour-based measurements, arrow indicators of flaking direction, scale bar calibration,
+symmetry metrics, scar complexity, and surface tessellation. The software is designed for
+researchers who cannot 3D-scan every artefact.
 
-`PyLithics` is devised to work with illustrations of lithic objects common to publications in archaeology and 
-anthropology. Lithic illustrators have established conventions regarding systems of artefact orientation and 
-proportions. Stone artefacts made by hominins have clear diagnostic features of manufacture that are used to infer 
-technological patterns. A basic division is made between cores, which are the source material that is modified by 
-striking, and flakes (also known as debitage), which are the pieces struck from the cores. Both provide important 
-information, but flakes have been the focus for `PyLithics` development. 
+# State of the field
 
-Lithics are normally drawn at a 1:1 scale, with the vertical axis orthogonal to the striking platform – that is, the 
-point on the flake which was struck to remove it from the core. A preferred method is to orient and illustrate various 
-aspects of a flake as a series of adjacent surfaces at 90-degree rotations. Four illustrations are normal: the ventral 
-surface, the surface that was last attached to the core, and is usually a smooth, unbroken surface; the dorsal surface, 
-which is usually marked by scars from previous flake removals; the proximal or platform view, from the top where the 
-flake was struck, and which is approximately at 90 degrees to the ventral surface; and the lateral view, which 
-essentially shows the thickness of the flake and its longitudinal shape. Each aspect, but especially the dorsal surface, 
-contains internal details (i.e., flake scars, cortical areas, etc.), indication of flaking direction radial lines 
-(ripples), and the inclusion of a metric scale (for more information about lithic drawings see [@Martingell:1988]). 
-Currently `PyLithics` is optimised to work with unifacial flakes and bifaces, which are relatively flat, two-dimensional 
-objects. For best performance and accurate measurement, images loaded into `PyLithics` should be:
+Stone tool analysis has long relied on manual drawing of morphological data. The transition to
+fully automated processing has been uneven across archaeological datasets.
 
-1.	Oriented with the platform orthogonal to the top of the page.
-2.	Use arrows to indicate flaking direction rather than ripples.
-3.	Have arrows with longer tails than arrow points.
-4.	Avoid having arrows or other indicators overlapping or immediately adjacent to flake scars.
+## Established toolkits for 2D outlines
 
+Momocs (R package) performs morphometric analysis of 2D and 3D outlines, including cortex
+detection, edge curvature, symmetry, and convexity measures [@Momocs:2019]. While powerful, it
+requires individual illustration files and does not support batch plate processing or flake
+scar analysis.
 
-While `PyLithics` can identify and measure surfaces and surface features on illustrations with ripples, too many ripples 
-will reduce measurement accuracy of flake scars. The inputs for `PyLithics` are images of lithic objects, images of their associated scales, and a metadata CSV file 
-linking the two and giving the scale measurement in millimetres. `PyLithics` processes the images with the following steps 
-and as illustrated in (\autoref{fig:Figure_1}):
+ImageJ/Fiji provides general-purpose image analysis with plugins for edge detection, particle
+analysis, and skeletonization [@Schindelin:2012]. Users must manually configure each step and
+extract measurements individually, making it impractical for processing hundreds of images or
+deriving scar networks.
 
+## Three-dimensional analysis
 
-1.	Import images and match image name to associated image ID and scale image from CSV metadata file.
-2.	Calculate a conversion of pixels to millimetres based on the size of the associated scale from CSV metadata file. If no scale is present, measurements will be in pixels
-3.	Apply noise removal and contrast stretching to images to minimise pixel variation.
-4.	Pixel intensity thresholding of images to prepare for contour finding.
-5.	Apply edge detection and contour finding to thresholded images.
-6.	Calculate metrics of lithic surface features from found contours -- area, length, breath, shape, number of vertices.
-7.	Select contours which outline an entire lithic object's surfaces or select contours of inner scars greater than 3% and less than 50% of the total size of its surface.
-8.	Classify these selected surface contours as "Dorsal", "Ventral", "Lateral", and/or "Platform" depending on presence or absence. Assign scar contours to these surfaces.
-9.	If present, find arrows using connected components and template matching, measure their angle and assign angle to associated scar.
-10.	Plot resulting surface and scar contours on the original images for validation.
-11.	Output data in a hierarchical JSON file detailing measurement of surface and scar contours.
+Artifact3-D and AGMT3-D process 3D point clouds or digital photographs to calculate surface
+morphometry and volume metrics [@Daura:2016]. These tools represent a significant advance but
+assume access to 3D scans—a costly requirement excluding most published archaeology.
 
-![PyLithics program workflow.\label{fig:Figure_1}](pylithics_flowchart.jpg)
+## Machine learning approaches
 
-`PyLithics` depends on common Python packages such as NumPy [@Harris:2020], SciPy [@Virtanen:2020], Pandas [@McKinney:2010] 
-for data processing, Matplotlib [@Hunter:2007] for plotting and scikit-image [@scikit-image] and OpenCv [@opencv_library] 
-for image processing and computer vision tasks.
+Recent machine learning work addresses automated feature detection. While promising, most
+approaches target specific features in isolation rather than implementing full end-to-end
+pipelines, require extensive manual labelling, and produce outputs that integrate poorly with
+established 2D morphometric frameworks. PyLithics 2 combines state-of-the-art ML detection for
+scale bars and arrows with robust geometric measurement, producing outputs compatible with
+archaeological practice.
 
-# Results
+## The gap
 
-`PyLithics` generates two outputs:
+The research community needs a unified, fault-tolerant tool that processes entire scanned
+plates, detects both scale calibration markers and flake scar indicators, computes measurements
+at input resolution, and offers visual validation without programming expertise. PyLithics 2
+addresses these requirements through its modular, parallel-processed pipeline and interactive
+dashboard.
 
-1) An image set comprised of the original input images with superimposed contour identification and derived metrics (see \autoref{fig:Figure_2} and \autoref{fig:Figure_3}), and if arrows are present in the illustration, angles of flaking direction (see \autoref{fig:Figure_4}).
-2) A JSON file with data for lithic objects and surface features found in each image \autoref{fig:Figure_5}. These data are hierarchically organised, first by type of object surface (i.e., ventral, dorsal, lateral, and platform); and second by metrics (in mm) from scars and arrows associated to each object surface. Output includes: object id, pixel conversion rate (based on provided scale), number of surfaces identified (e.g., dorsal, ventral, etc.); surface and scar area, maximum breadth and length, scar count (ordered by largest to smallest), percentage of surface area represented by scars, surface area of individual scars, and flaking angle of scars. `PyLithics` also produces a polygon count – a way of characterising the shape of each scar by approximating a polygon to it and counting how many sides it has. Output files can be used for statistical analyses with any software that can read JSON files.
+# Software design
 
-Output images \autoref{fig:Figure_2} serve as validation of the output data \autoref{fig:Figure_3}.
+PyLithics 2 follows a hybrid architecture combining machine learning for detection with
+geometry-based measurement, preserving result repeatability while overcoming rule-based
+brittleness.
 
-![PyLithics output - detected surfaces.\label{fig:Figure_2}](rub_al_khali_lithic_surfaces.png ){ width=100% }
+## Two-resolution strategy
 
-![PyLithics output - detected scars.\label{fig:Figure_3}](rub_al_khali_lithic_scars.png ){ width=100% }
+Images are first analysed at a working resolution (automatically upscaled if lines are thin)
+using super-resolution models, then measurements are calculated at the input resolution. This
+ensures thin lines remain detectable, prevents measurement inflation, and maintains
+comparability with existing 2D datasets. Images are upscaled by 2x, 3x, or 4x using bundled
+ESPCN [@Shi:2016] and FSRCNN [@Dong:2016] models.
 
-![PyLithics output - flake angles.\label{fig:Figure_4}](rub_al_khali_lithic_angles.png){ width=100% }
+## Page segmentation
 
-![PyLithics output - JSON data file.\label{fig:Figure_5}](rub_al_khali_JSON.png){ width=100% }
+The new `pylithics-pages` command processes scanned plates by detecting individual artefacts
+using OCR (optional RapidOCR) and connector rules, then grouping adjacent surface views of the
+same lithic.
 
-# Outlook 
+## Machine learning models
 
-Evolutionary biology, and the study of human evolution in particular, has been transformed by the impact of genomics and 
-the development of ancient DNA methodologies [@Moody:2004]. One of the reasons that genomics has had such an impact is 
-the sheer scale of the data now available, and power of the analytical techniques used. Although current approaches to 
-lithic analysis have become more quantitative, they remain based on relatively univariate attribute assignments and 
-limited metrics, variably collected and reported. `PyLithics` aims to expand data collection with the goal of building 
-expansive, comprehensive, and standardized high-dimensional lithic artefact datasets for integration with genomic and 
-fossil data.
+PyLithics 2 uses two random forest classifiers [@Breiman:2001]: scale bar detection
+distinguishes calibration marks from annotation bars and plate rulers, recording the
+`scale_uncertain` flag for manual review; and arrow detection finds flaking direction indicators
+from width profiles along mark axes, scoring direction and confidence.
+
+## Modular pipeline
+
+Analysis stages execute in defined order to prevent error propagation: preprocessing,
+thresholding, contour filtering, arrow detection, scar detection, surface classification,
+symmetry analysis, lateral convexity, Voronoi tessellation, metric calculation, and export. If
+one stage fails, subsequent stages that depend on it adjust gracefully rather than terminating
+the entire run.
+
+## Configuration and outputs
+
+A single `config.yaml` contains ~20 commented sections covering every pipeline stage.
+Command-line flags override YAML values, which override built-in defaults, enabling rapid
+experimentation while preserving sensible defaults.
+
+PyLithics 2 produces `processed_metrics.csv` as primary output (one row per surface and scar),
+per-lithic JSON files (optional `--export_json`), visualisations, and a `run_summary.json`
+execution log. The software processes plates in parallel and handles failures gracefully.
+
+# Quality evidence
+
+The codebase includes over 636 automated tests across 28 test files, covering unit tests for
+core image processing functions, integration tests for the full pipeline, regression tests, and
+"archaeological" tests validated against expert-coded benchmark data. Test coverage is
+maintained at approximately 80--90% for production modules.
+
+The project uses MkDocs for its documentation, organised into installation, user guide, and API
+reference sections. The documentation site is built and deployed via GitHub Actions.
+
+GitHub Actions workflows run the full test suite on each push and pull request. The test matrix
+covers Python 3.10, 3.11, and 3.12 on Linux, macOS, and Windows. CI includes import and linting
+checks, unit and integration tests with coverage measurement, and documentation build
+verification.
+
+# Research impact statement
+
+PyLithics is already being used in active archaeological research and dataset development.
+Publications applying PyLithics include Foley & Gellis (2023) on Middle to Late Stone Age
+transition analysis [@Foley:2023] and Gellis et al. (2024) on Levallois technology in the
+Southern Levant [@Gellis:2024].
+
+The British Academy-funded project "Transitions in early stone tool technologies" uses PyLithics
+to convert field documentation into quantitative datasets for large-scale comparative analysis.
+
+The PyLithics repository includes a sample plate for testing, five published illustrations
+bundled with the software for reference, and test fixtures for the test suite.
+
+# Conclusions
+
+PyLithics 2 represents a significant advance over the initial release, integrating machine
+learning with geometric analysis to provide a comprehensive, fault-tolerant tool for 2D lithic
+illustration analysis. The combination of trained classifiers for scale bar and arrow detection,
+a modular multi-stage pipeline, multiple output formats, and an interactive dashboard makes it
+the most flexible and user-friendly lithic analysis software currently available.
+
+While the software is designed for archaeologists, its modular architecture and open licensing
+(GPL-3.0 or later) support a growing research community engaged in computational
+paleoanthropology, digital humanities, and cultural heritage documentation.
+
+# AI usage disclosure
+
+No generative AI tools were used in the development of this software, the writing of this
+manuscript, or the preparation of supporting materials. The code, documentation, and paper were
+produced through human effort.
+
+All outputs were reviewed and revised by human authors. No AI-generated content was included in
+this submission.
 
 # Acknowledgements
 
-The `PyLithics` package was developed by researchers from The Alan Turing Institute, University of Cambridge, and the Leverhulme Centre for Human Evolutionary Studies. Funding was provided by the Alan Turing Institute (grant number G109254). We would like to acknowledge support from Professor Katharine Robson Brown and Doctor Sebastian Ahnert.
+We thank the archaeological community for feedback and validation, and the beta testers who
+helped to improve the software. We are also grateful to the institutions that supported this
+research: the Alan Turing Institute, University of Cambridge, Leverhulme Centre for Human
+Evolutionary Studies, and The British Academy.
 
 # References

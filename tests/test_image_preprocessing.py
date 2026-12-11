@@ -288,7 +288,6 @@ class TestWorkingResolutionInPreprocessing:
         return path
 
     def test_thin_drawing_is_upscaled_and_returned_at_source_size(self, tmp_path):
-        pytest.importorskip('cv2.dnn_superres')
         path = self._thin_drawing(str(tmp_path / "thin.png"))
         config = {'thresholding': {'method': 'otsu'}, 'normalization': {'enabled': False},
                   'grayscale_conversion': {'enabled': True}}

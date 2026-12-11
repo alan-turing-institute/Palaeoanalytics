@@ -1,6 +1,6 @@
 # Runtime dependencies of PyLithics. setup.py reads this file.
 # Test and documentation tools are extras in setup.py: pip install -e ".[dev,docs]"
-opencv-contrib-python-headless>=4.8.0,<5.0.0  # Image processing; contrib for dnn_superres (upscaling)
+opencv-python-headless>=4.10.0,<4.12.0  # Image processing; 4.12 and later need numpy 2
 Pillow>=10.0.0,<11.0.0                   # Image files and DPI tags
 numpy>=1.24.0,<2.0.0                     # Arrays
 PyYAML>=6.0,<7.0                         # Configuration file
@@ -11,3 +11,6 @@ matplotlib>=3.6.0,<4.0.0                 # Voronoi images
 streamlit>=1.30,<2.0                     # Dashboard (--explore)
 plotly>=5.0,<6.0                         # Dashboard charts
 rich>=13.0,<14.0                         # Splash and styled CLI output
+pypdfium2>=5,<6                          # PDF files in pages/ (pylithics-pages)
+rapidocr>=3.10,<4                        # Text reader: plate numbers, text boxes, the cortex letter
+onnxruntime>=1.14                        # Runs the text reader's models

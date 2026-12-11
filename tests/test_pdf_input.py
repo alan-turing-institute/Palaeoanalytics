@@ -325,7 +325,7 @@ class TestCommand:
         monkeypatch.setattr(pdf_input, '_pdfium', missing)
         with caplog.at_level(logging.ERROR):
             assert main(['--data_dir', str(tmp_path)]) == 1
-        assert "pip install 'pylithics[pdf]'" in caplog.text
+        assert "pip install 'pypdfium2>=5,<6'" in caplog.text
         assert not os.path.isdir(tmp_path / 'images')
         assert not os.path.isdir(tmp_path / 'pages_rendered')
 

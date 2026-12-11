@@ -182,23 +182,12 @@ column `label_flag` gives the reason:
 | `several_identifiers` | The crop contains more than one identifier. The crop contains more than one lithic. The column `label_candidates` lists the identifiers. |
 | `duplicate` | Two crops on the page have the same identifier. |
 | `no_identifier` | The command found no identifier in or near the crop. |
-| `not_read` | Identifier reading was off, or RapidOCR is not installed. |
+| `not_read` | Identifier reading was off, or the text reader is not installed. |
 
-The optional RapidOCR package is necessary to read identifiers. Run
-these two commands from the PyLithics folder:
-
-```bash
-pip install ".[ocr]"
-pip install --no-deps "rapidocr_onnxruntime>=1.3,<2"
-```
-
-The second command has `--no-deps` intentionally. RapidOCR asks for
-the plain OpenCV package by name. You cannot install that package
-together with the contrib package that PyLithics uses. The first
-command installs the other packages that RapidOCR needs.
-
-Without RapidOCR, the command names all crops by box number and writes
-one message. Use `--no_read_labels` to name crops by box number
+The command reads identifiers with the text reader RapidOCR. `pip install .`
+installs it with its models, so it works with no network. If it is
+missing, the command names all crops by box number and writes one
+message. Use `--no_read_labels` to name crops by box number
 intentionally.
 
 Some plates show the identifier far from the lithic. Then the command
@@ -254,15 +243,9 @@ file to a PNG file in `pages_rendered/`, with the name
 page. The PDF file stays in `pages/`. The command writes the PNG files
 again on each run.
 
-This function needs the optional package pypdfium2. Install it with
-the `pdf` extra:
-
-```bash
-pip install ".[pdf]"
-```
-
-Without pypdfium2, a PDF file in `pages/` stops the command. The
-message gives this install command.
+This function uses the package pypdfium2. `pip install .` installs it
+with PyLithics. If it is missing, a PDF file in `pages/` stops the
+command, and the message gives the install command.
 
 ### The resolution of a rendered page
 

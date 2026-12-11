@@ -241,10 +241,13 @@ def _scar_with_mark():
 
 
 def _reader(text, score):
-    """A stand-in for RapidOCR's recognizer: it always reads ``text`` at ``score``."""
+    """A stand-in for the text reader's recogniser: it always reads ``text`` at ``score``."""
+    class _Output:
+        txts, scores = (text,), (score,)
+
     def read(image, use_det=True, use_cls=True, use_rec=True):
-        assert use_det is False                         # a lone glyph: recognizer only
-        return [[text, score]], None
+        assert use_det is False                         # a lone glyph: recogniser only
+        return _Output()
     return read
 
 

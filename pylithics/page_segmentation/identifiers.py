@@ -35,6 +35,7 @@ import cv2
 import numpy as np
 
 from pylithics.image_processing.resolution import WorkingCopy
+from pylithics.ocr import load_engine, read_glyph
 
 from .detection import Component, PageImage
 from .geometry import (
@@ -101,8 +102,6 @@ _TO_DIGIT = {'O': '0', 'o': '0', 'I': '1', 'l': '1', 'i': '1', 'Z': '2',
              'z': '2', 'E': '3', 'S': '5', 's': '5', 'B': '8', 'g': '9'}
 _TO_LETTER = {v: k for k, v in _TO_DIGIT.items() if k.isupper()}
 
-_engine = None
-_engine_missing_reported = False
 
 
 @dataclass
@@ -291,24 +290,11 @@ def report_identifiers(page: PageImage, identifiers: Sequence[Identifier]) -> No
 ### ENGINE ###
 
 def _load_engine():
-    """Load RapidOCR once per run; report its absence once."""
-    global _engine, _engine_missing_reported
-    if _engine is not None:
-        return _engine
-    try:
-        from rapidocr_onnxruntime import RapidOCR
-    except ImportError:
-        if not _engine_missing_reported:
-            logging.error(
-                "RapidOCR is necessary to read the plate identifiers. Install it with:\n"
-                "           pip install '.[ocr]'\n"
-                "           pip install --no-deps 'rapidocr_onnxruntime>=1.3,<2'\n"
-                "       The crops are numbered in reading order."
-            )
-            _engine_missing_reported = True
-        return None
-    _engine = RapidOCR()
-    return _engine
+    """Return the text reader (``pylithics.ocr``), or None when it is not installed."""
+    engine = load_engine()
+    if engine is None:
+        logging.info("The crops are numbered in reading order.")
+    return engine
 
 
 ### CANDIDATES ###
@@ -680,17 +666,8 @@ def _read_one(image: np.ndarray, engine) -> Tuple[str, float]:
     detector has nothing to find and is skipped: its recogniser alone
     reads the same glyphs nine times faster (38 ms against 346 ms).
     """
-    if hasattr(engine, 'text_rec'):
-        result, _ = engine.text_rec([image[:, :, ::-1]])     # BGR
-        if not result:
-            return '', 0.0
-        text, score = result[0][0], result[0][1]
-        return re.sub(r'[^0-9A-Za-z]', '', text), float(score)
-    result, _ = engine(image)
-    if not result:
-        return '', 0.0
-    text = re.sub(r'[^0-9A-Za-z]', '', ''.join(r[1] for r in result))
-    return text, min(float(r[2]) for r in result)
+    text, score = read_glyph(engine, image[:, :, ::-1])      # the reader takes BGR
+    return re.sub(r'[^0-9A-Za-z]', '', text), score
 
 
 ### VALIDATION ###

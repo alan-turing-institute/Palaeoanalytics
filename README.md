@@ -18,13 +18,38 @@ scar and flaking arrow, in millimetres.
 
 # From plates to data
 
-![A page of plates, the crops that pylithics-pages cuts from it, and the labelled result of the pylithics analysis](docs/assets/images/readme/plates_to_data.png)
+![A plate of five drawings, the crops that pylithics-pages cuts from it, and the labelled result of the pylithics analysis for figure 4](docs/assets/images/readme/plates_to_data.png)
 
-1. **A page of plates.** A page from a PDF or a scan, with the drawings, a scale bar and a label.
-2. **`pylithics-pages`** finds each artefact and the scale bar on the page. It writes one
-   image for each artefact, hides the page text, and writes `meta_data.csv`.
+1. **A plate.** Five drawings, each with its number, and a 5 cm scale bar. A PDF works too.
+2. **`pylithics-pages`** finds each drawing and the scale bar. It reads each number to
+   name the image: `figure_1.png` to `figure_5.png`. It hides the page text and writes
+   `meta_data.csv`.
 3. **`pylithics`** finds the surfaces and the scars, reads the flaking arrows, and measures
-   each item. The results go to one CSV file, with one labelled image for each artefact.
+   each item in millimetres. The results go to one CSV file, with one labelled image for
+   each artefact.
+
+# Example results
+
+Each pair shows a drawing and the labelled image that `pylithics` makes from it:
+the surfaces, the scars, the flaking arrows with their angles, and cortex in red.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/images/readme/sample_awbari.png" alt="awbari: the drawing and the labelled result"><br><sub>awbari</sub></td>
+    <td width="50%"><img src="docs/assets/images/readme/sample_KL3_5313_1.png" alt="KL3_5313_1: the drawing and the labelled result"><br><sub>KL3_5313_1</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/images/readme/sample_qesem_cave.png" alt="qesem_cave: the drawing and the labelled result"><br><sub>qesem_cave</sub></td>
+    <td width="50%"><img src="docs/assets/images/readme/sample_replica_1.png" alt="replica_1: the drawing and the labelled result, with the stippled cortex marked"><br><sub>replica_1, with cortex</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/images/readme/sample_rub_al_khali.png" alt="rub_al_khali: the drawing and the labelled result"><br><sub>rub_al_khali</sub></td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+These five drawings are in `pylithics/data/images/`. Run `pylithics --data_dir pylithics/data`
+to analyse them.
 
 # How it works
 
@@ -79,9 +104,6 @@ pylithics
 
 ```bash
 # From a PDF of plates
-# Install the PDF reader and the text reader one time
-pip install '.[pdf,ocr]'
-pip install --no-deps 'rapidocr_onnxruntime>=1.3,<2'
 # 1. Put the PDF in my_project/pages/
 pylithics-pages --data_dir my_project
 # 2. Type the length of each scale bar, in mm, in my_project/meta_data.csv

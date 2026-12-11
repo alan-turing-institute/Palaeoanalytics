@@ -8,6 +8,8 @@ its absence is simulated by hiding the OpenCV module.
 
 import math
 
+import os
+
 import numpy as np
 import pytest
 
@@ -101,13 +103,33 @@ class TestChooseFactor:
 
 
 @pytest.mark.unit
+class TestThinning:
+    """The NumPy Zhang-Suen thinning that replaces cv2.ximgproc.thinning."""
+
+    def test_a_thick_bar_becomes_one_pixel_wide(self):
+        ink = np.zeros((40, 120), bool)
+        ink[15:25, 10:110] = True
+        skeleton = resolution.thin(ink)
+        assert skeleton.any() and skeleton.sum(axis=0)[20:100].max() == 1
+
+    def test_a_skeleton_is_its_own_skeleton(self):
+        ink = np.zeros((60, 60), bool)
+        ink[10:50, 10:50] = True
+        ink[20:40, 20:40] = False
+        skeleton = resolution.thin(ink)
+        assert np.array_equal(resolution.thin(skeleton), skeleton)
+
+    def test_an_empty_image_has_no_skeleton(self):
+        assert not resolution.thin(np.zeros((10, 10), bool)).any()
+
+
+@pytest.mark.unit
 class TestUpscale:
     def test_factor_one_returns_the_image(self):
         img = _drawing(3, 6)
         assert resolution.upscale(img, 1) is img
 
     def test_espcn_doubles_the_size_and_keeps_the_drawing(self):
-        pytest.importorskip('cv2.dnn_superres')
         img = _drawing(2, 4)
         big = resolution.upscale(img, 2, 'espcn')
         assert big.shape == (240, 240) and big.dtype == np.uint8
@@ -115,7 +137,6 @@ class TestUpscale:
             resolution.measure_line_geometry(img).stroke_width
 
     def test_model_is_loaded_once(self, monkeypatch):
-        pytest.importorskip('cv2.dnn_superres')
         resolution._models.clear()
         calls = []
         real = resolution._load_model
@@ -129,15 +150,33 @@ class TestUpscale:
         resolution.upscale(_drawing(2, 4), 2)
         assert len(resolution._models) == 1 and calls == [('espcn', 2)] * 2
 
-    def test_missing_contrib_build_is_an_error(self, monkeypatch):
+    def test_a_model_opencv_cannot_read_is_an_error(self, monkeypatch):
         import cv2
         resolution._models.clear()
-        monkeypatch.delattr(cv2, 'dnn_superres', raising=False)
+
+        def unreadable(path):
+            raise cv2.error('cannot read')
+        monkeypatch.setattr(cv2.dnn, 'readNetFromTensorflow', unreadable)
         with pytest.raises(resolution.UpscalingUnavailable):
             resolution.upscale(_drawing(2, 4), 2)
 
+    @pytest.mark.parametrize('model', ['espcn', 'fsrcnn'])
+    @pytest.mark.parametrize('factor', [2, 3, 4])
+    def test_the_upscale_matches_the_opencv_contrib_build(self, model, factor):
+        """
+        The standard dnn module, with the depth-to-space layer PyLithics
+        supplies, gives the pixels of OpenCV contrib's dnn_superres. The
+        reference was made with opencv-contrib-python-headless 4.10.
+        """
+        reference = np.load(os.path.join(os.path.dirname(__file__), 'fixtures',
+                                         'upscale_reference.npz'))
+        up = resolution.upscale(reference['source'], factor, model)
+        expected = reference[f'{model}_x{factor}']
+        assert up.shape == expected.shape
+        difference = np.abs(up.astype(int) - expected.astype(int))
+        assert difference.max() <= 1 and (difference > 0).mean() < 0.001
+
     def test_missing_model_file_is_an_error(self, monkeypatch):
-        pytest.importorskip('cv2.dnn_superres')
         resolution._models.clear()
         monkeypatch.setattr(resolution, 'MODELS_DIR', '/nonexistent')
         with pytest.raises(resolution.UpscalingUnavailable):
@@ -156,7 +195,6 @@ class TestBundledModels:
     @pytest.mark.parametrize('model', resolution.SUPPORTED_MODELS)
     @pytest.mark.parametrize('factor', (2, 3, 4))
     def test_model_loads_and_scales(self, model, factor):
-        pytest.importorskip('cv2.dnn_superres')
         resolution._models.clear()
         big = resolution.upscale(_drawing(2, 4, size=60), factor, model)
         assert big.shape == (60 * factor, 60 * factor)
@@ -183,15 +221,13 @@ class TestWorkingCopy:
         assert wc.factor == 1 and not math.isnan(wc.geometry.stroke_width)
 
     def test_thin_drawing_is_upscaled(self):
-        pytest.importorskip('cv2.dnn_superres')
         wc = resolution.working_copy(_drawing(1, 6), PAGES)
         assert wc.factor == 4 and wc.gray.shape == (480, 480) and wc.source_shape == (120, 120)
 
     def test_unavailable_upscaler_gives_factor_one_and_one_error(self, monkeypatch, caplog):
-        import cv2
         resolution._models.clear()
         resolution._unavailable_reported = False
-        monkeypatch.delattr(cv2, 'dnn_superres', raising=False)
+        monkeypatch.setattr(resolution, 'MODELS_DIR', '/nonexistent')
         with caplog.at_level('ERROR'):
             first = resolution.working_copy(_drawing(1, 6), PAGES)
             second = resolution.working_copy(_drawing(1, 6), PAGES)

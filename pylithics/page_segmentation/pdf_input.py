@@ -16,8 +16,8 @@ The PNG carries the render DPI. One log line for each page says what
 the PDF held, with a warning for a low resolution and for JPEG
 compression, which no later step can undo.
 
-pypdfium2 is an optional dependency (``pip install 'pylithics[pdf]'``).
-It is imported when a PDF is met, so the common path pays nothing.
+pypdfium2 is a standard dependency. It is imported when a PDF is met,
+so a run on images alone does not load it.
 """
 
 import logging
@@ -55,8 +55,8 @@ DEFAULTS: Dict[str, float] = {
 }
 
 INSTALL_MESSAGE = (
-    "PyLithics cannot read PDF files without the pdf extra.\n"
-    "       Install it: pip install 'pylithics[pdf]'\n"
+    "PyLithics cannot read PDF files: the package pypdfium2 is missing.\n"
+    "       Install PyLithics again (pip install .), or: pip install 'pypdfium2>=5,<6'\n"
     "       Or export the pages as PNG or TIFF at the scanned resolution."
 )
 

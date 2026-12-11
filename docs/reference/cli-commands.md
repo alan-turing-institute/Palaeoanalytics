@@ -251,7 +251,7 @@ pylithics --data_dir ./data --disable_scale_calibration
 | `--disable_cortex_detection` | Set cortex detection off | on |
 | `--cortex_sensitivity {low,medium,high}` | The detection sensitivity | `medium` |
 | `--min_stipple_pieces N` | A scar is cortex only when it holds at least N small pieces of ink. One or two pieces are an arrow or a numeral | `3` |
-| `--no_cortex_letter` | Do not read a letter in a scar as cortex. By default a scar that holds the letter C is cortex, because some illustrators mark cortex with a C. The letters are in `cortex_detection.letter.letters`. This option needs the `ocr` extra | on |
+| `--no_cortex_letter` | Do not read a letter in a scar as cortex. By default a scar that holds the letter C is cortex, because some illustrators mark cortex with a C. The letters are in `cortex_detection.letter.letters` | on |
 | `--keep_frames` | Keep a thin rectangle drawn around a letter. By default PyLithics removes it before it finds the scars, because the rectangle is not a scar. A rectangle with thick lines, or with no letter in it, stays | off |
 
 ```bash
@@ -424,7 +424,7 @@ All distances are fractions of the page width or the page height. The same value
 | `--padding PX` | The white margin around each crop, in pixels | `10` |
 | `--debug` | Write one overlay for each page to `pages_debug/<page>.png`. The overlay shows each box, each scale bar with its score, each rejected candidate in grey, and each identifier read | off |
 | `--disable_scale_bars` | Do not write scale bar crops | off |
-| `--read_labels` | Read the identifier next to each lithic and name the crop with it. RapidOCR is necessary; see [Installation](../installation.md#step-4-install-pylithics) | on |
+| `--read_labels` | Read the identifier next to each lithic and name the crop with it. `pip install .` installs the text reader (RapidOCR) | on |
 | `--no_read_labels` | Do not read identifiers. Name the crops by box number only | off |
 | `--keep_text_boxes` | Keep a box that the reader finds to be writing, such as a framed specimen code. By default, the manifest records it as `text` and the command does not cut it | off |
 | `--keep_text` | Keep the page's text in each artefact crop. By default, the command hides captions, legend keys, scale bar ink and other identifiers. It paints over them with the crop's paper value. The crop's own identifier stays | off |

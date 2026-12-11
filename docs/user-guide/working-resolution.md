@@ -99,10 +99,10 @@ working_resolution:
 
 ## Requirements
 
-The neural networks need the contrib build of OpenCV. PyLithics
-installs the package `opencv-contrib-python-headless`. If your
-environment has the plain build, PyLithics tells you once for each
-run. Then it uses each image with no change:
+The neural networks run in OpenCV's standard `dnn` module, so
+`opencv-python-headless`, which `pip install .` installs, is enough.
+If a model file is missing or OpenCV cannot read it, PyLithics tells
+you once for each run. Then it uses each image with no change:
 
 ```
 Upscaling is not possible, images are processed as they are.

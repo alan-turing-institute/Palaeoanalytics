@@ -29,14 +29,13 @@ DEFAULT_LETTER = {'enabled': True, 'letters': ['C'], 'min_confidence': 0.8}
 # 0.93 at this height and less well when the glyph is larger (0.54 at 96 px).
 _READ_HEIGHT = 32
 _READ_PAD = 12          # paper around the mark, so the reader sees a whole glyph
-_reader = None
-_reader_missing_reported = False
 
 import cv2
 import numpy as np
 import logging
 from typing import List, Dict, Any
 from ..config import get_cortex_detection_config
+from ...ocr import load_engine, read_glyph
 
 
 def detect_cortex_in_child_contours(
@@ -195,30 +194,13 @@ def _read_mark(reader, ink: np.ndarray, mark: np.ndarray) -> "tuple[str, float]"
     glyph = cv2.resize(glyph, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     glyph = cv2.copyMakeBorder(glyph, _READ_PAD, _READ_PAD, _READ_PAD, _READ_PAD,
                                cv2.BORDER_CONSTANT, value=255)
-    result, _ = reader(cv2.cvtColor(glyph, cv2.COLOR_GRAY2RGB),
-                       use_det=False, use_cls=False, use_rec=True)
-    if not result or len(result) != 1:
-        return "", 0.0
-    text, score = result[0][-2], result[0][-1]
-    return "".join(ch for ch in str(text) if ch.isalnum()), float(score)
+    text, score = read_glyph(reader, cv2.cvtColor(glyph, cv2.COLOR_GRAY2BGR))
+    return "".join(ch for ch in text if ch.isalnum()), score
 
 
 def _load_reader():
-    """Load RapidOCR once per process; report its absence once."""
-    global _reader, _reader_missing_reported
-    if _reader is not None:
-        return _reader
-    try:
-        from rapidocr_onnxruntime import RapidOCR
-    except ImportError:
-        if not _reader_missing_reported:
-            logging.info("RapidOCR is not installed, so a letter in a scar is not read as "
-                         "cortex. Install it with: pip install '.[ocr]'")
-            _reader_missing_reported = True
-        return None
-    _reader = RapidOCR()
-    return _reader
-
+    """Return the text reader (``pylithics.ocr``), or None when it is not installed."""
+    return load_engine()
 
 def _label_cortex_children(
     cortex_children: List[Dict[str, Any]],

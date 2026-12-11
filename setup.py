@@ -81,13 +81,12 @@ setup(
 
     # Optional dependencies for development
     extras_require={
-        # Reading the identifiers printed beside each lithic on a plate
-        # (pylithics-pages --read_labels). RapidOCR itself is installed
-        # separately with --no-deps: it declares opencv-python by name,
-        # which would reinstall the plain OpenCV build beside the contrib
-        # build PyLithics needs. This extra carries its other dependencies.
-        "ocr": ["onnxruntime>=1.14", "pyclipper>=1.3", "six>=1.16", "tqdm>=4.60"],
-        # Reading PDF files in pages/ (pylithics-pages).
+        # The text reader is now a standard dependency (requirements.txt):
+        # rapidocr asks for opencv-python-headless, the build PyLithics
+        # uses. The extra stays so that an older "pip install .[ocr]" works.
+        "ocr": [],
+        # PDF reading is now a standard dependency (requirements.txt). The extra
+        # stays so that an older "pip install .[pdf]" still works.
         "pdf": ["pypdfium2>=5,<6"],
         # Training the arrow and scale bar classifiers (tools/). The package
         # itself scores the bundled models with numpy and needs none of this.

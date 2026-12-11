@@ -709,8 +709,12 @@ class TestIdentifierStages:
     def test_lone_one_needs_high_confidence(self):
         """A connector rule reads as "1" at 0.7; a printed "1" at 0.97+."""
         class Engine:
+            """The text reader's recogniser: it reads '1' at a set confidence."""
             def __init__(self, conf): self.conf = conf
-            def text_rec(self, imgs): return [('1', self.conf)], None
+
+            def __call__(self, image, use_det=True, use_cls=True, use_rec=True):
+                assert use_det is False                     # one glyph: recogniser only
+                return type('Output', (), {'txts': ('1',), 'scores': (self.conf,)})()
         page = type('P', (), {'gray': np.full((100, 100), 255, np.uint8)})()
         weak = identifiers_module._read([[40, 40, 44, 60]], page, Engine(0.7), {})
         sure = identifiers_module._read([[40, 40, 44, 60]], page, Engine(0.97), {})
@@ -826,7 +830,7 @@ class TestIdentifierReading:
         return pages
 
     def test_crops_are_named_from_the_plate(self, tmp_path):
-        pytest.importorskip('rapidocr_onnxruntime')
+        pytest.importorskip('rapidocr')
         pages = self._page(tmp_path)
         out = tmp_path / 'out'
         assert run_prep(pages, out, '--debug') == 0
@@ -1872,7 +1876,6 @@ class TestWorkingResolution:
     @staticmethod
     def _small_pages(tmp_path, plate_path):
         """The sample plate at a quarter of its size: strokes about one pixel."""
-        pytest.importorskip('cv2.dnn_superres')
         pages = tmp_path / "pages"
         pages.mkdir()
         image = Image.open(plate_path)

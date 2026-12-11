@@ -5,7 +5,12 @@ All notable changes to PyLithics are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-11
+
+Major rewrite. PyLithics 2.0 introduces an interactive Streamlit dashboard, a
+rich-styled CLI, per-lithic JSON export, real-world scale calibration via
+scale-bar detection, cortex texture analysis, and a fully modularised codebase
+with substantially expanded test coverage.
 
 New `pylithics-pages` command for preparing source material: cuts scanned plates
 of lithic illustrations into one image per artefact, ready for the analysis run.
@@ -15,99 +20,43 @@ directory is renamed `results/`.
 **Note for testing**: `pylithics-pages` is a new console script, so `git pull`
 alone will not create it. Reinstall with `pip install . --upgrade`.
 
-### Fixed
-- **Labels on the labelled image are inside their outline.** A curved scar, such as a
-  crescent of cortex along an edge, has its centroid outside the shape, and its dot
-  and label were drawn there. The dot is now at the point deepest inside the outline
-  when the centroid is outside it. The centroid in the CSV does not change.
-- **The scale is measured on the bar, not on its caption.** `pylithics` took the
-  bounding box of every dark pixel in the scale image, and the caption that
-  `pylithics-pages` keeps in the crop ("cm", "5 cm") lay inside it: on the test
-  project 32 of 35 scales measured 6 percent too long, one 12.5 percent, and
-  every millimetre value was that much too small. `pylithics-pages` now records
-  the bar's own box in `pages_manifest.csv` and `meta_data.csv` (`scale_box`),
-  and `pylithics` starts its search there. The bar is the largest piece of ink by
-  pixel count and the solid blocks in line with it, as thick and at least half as
-  long, a missing block apart at most; a caption, a numeral, a speck or a frame
-  around the scale is left out.
-
-- **A page-wide rule is not a scale bar (`pylithics-pages`).** On a journal
-  article the rule under the running header, 0.88 of the page wide, scored
-  just above the threshold on every page. `scale_bars.classifier.max_long_side`
-  falls from `0.9` to `0.5`: no labelled bar is wider than 0.44 of its page.
-  The classifier threshold rises from `0.4` to `0.6`, and the model is
-  retrained with 771 labelled candidates from the article's pages: held out
-  on 153 pages, 2 false bars and 16 missed of 168, against 13 and 11 at 0.4.
-  A caption joins a bar's crop only within three bar heights of it, and a bar
-  fused with a drawing is exported alone.
-
-- **A scar that holds an arrow is no longer cortex (`pylithics`).** The stippling
-  test was a density of small ink pieces with no count, so in a scar under
-  5,000 pixels one piece passed it, and an arrow is one piece. Cortex now needs
-  at least `cortex_detection.min_stipple_pieces` small pieces (default 3; also
-  `--min_stipple_pieces N`). On the research corpus 775 of 832 cortex marks held
-  one or two pieces, and 252 arrows were lost behind them.
-- **A missing project folder is reported, not created.** Both commands
-  stop with "the folder ... does not exist" when `--data_dir` names a folder
-  that is not there, before any log file or `results/` folder is made.
-  When the project folder holds no page and no PDF, `pylithics-pages` says
-  where the pages go.
-- **Small crops no longer lose their lines in preprocessing (`pylithics`)** — a
-  drawing cut from a PDF figure at 150 to 300 pixels wide came out of
-  thresholding as a few dots: the fixed threshold of 127 dropped grey outlines,
-  and the blur and closing kernels grew with the working-resolution factor to
-  21 and 12 pixels, wider than the strokes. Now the threshold is found from the
-  image (`thresholding.method: auto`, Otsu kept between `threshold_value` and
-  `threshold_ceiling`; it rises above 127 only when the grey it adds is thin,
-  so a shaded surface stays open), the blur and the closing are sized from the
-  measured stroke width (half a stroke and one stroke, never larger than
-  before), a DPI tag outside 50 to 1200 is treated as absent, and the contour
-  size filter is at most `contour_filtering.min_area_share` of the image area
-  (default one ten-thousandth), so a small arrow is kept and a speck is not.
-  On a 270-pixel Gadeb flake with seven arrows, zero were found before and four
-  after; large scans are unchanged.
-- **`symmetry_analysis.enabled` and `voronoi_analysis.enabled` now work (`pylithics`)** —
-  both flags were in `config.yaml` and the documentation but the code did not read
-  them. Set to `false`, the stage is skipped: its CSV columns are `NA` and no
-  `_voronoi.png` is written. New switches `--disable_symmetry_analysis` and
-  `--disable_voronoi_analysis` do the same for one run.
-
-### Changed
-- **Both commands give their run time.** The closing line says how long the run took,
-  on the screen and in the log: "35/35 images analysed with no errors in 1 min 12 s",
-  "Done in 9 s: 4 page(s) -> ...". The progress bars show the elapsed time first and
-  shorten the file name, never the times, in a narrow terminal.
-- **The dashboard text is in Simplified Technical English.** The chart explanations,
-  the messages and the check text are rewritten to the ASD-STE100 rules. The error
-  for a missing results folder now gives the correct command,
-  `pylithics --explore <results folder>`. The cortex tile says that a letter such as C
-  also marks cortex.
-- **The overlay outlines every detected arrow.** The outline was looked for among
-  the nested contours of the crop and drawn only when one held the arrow's
-  points, so most arrows found on the working copy had none. Each arrow now
-  carries the outline of the mark the detector measured, in source pixels, and
-  the overlay draws that.
-- **The dorsal face is the one with the scars.** The two faces of a flake are
-  drawn at the same size, and the largest outline won by a few pixels; on the
-  test PDF the plain face was called dorsal and every scar was dropped. Of the
-  outlines within the tolerance of the largest, the one with more child contours
-  is now dorsal; area decides only when the counts are equal. The ventral test
-  measures the tolerance against the larger of the two outlines.
-- **The scale question says what is missing (`pylithics`).** The question asked
-  when rows have no scale value now says that the value is the printed length
-  of the bar, in millimetres, typed by the user, and that a `scale_id` alone is
-  not enough, so a project cut by `pylithics-pages` is not read as "no scales".
-- **Dependencies** — `requirements.txt` lists only what the package needs to run.
-  The test tools (`pytest`, `pytest-cov`, `psutil`, `pyflakes`, `pydocstyle`) are
-  the `dev` extra and the documentation tools (`mkdocs`, `mkdocs-material`,
-  `pymdown-extensions`) the `docs` extra: `pip install -e ".[dev,docs]"`.
-  `setup.py` uses the SPDX licence `GPL-3.0-or-later` and ships the config,
-  model and sample data folders without build warnings.
-- **Travis CI removed** — the configuration, the README badge and the
-  CONTRIBUTING text. The last build was in April 2025.
-- **`.gitignore`** cut to the rules this project uses.
-
 ### Added
+- **Interactive results dashboard** — Streamlit app for exploring processed
+  metrics with tabs for Size & shape, Symmetry, Scars, and Spatial analyses.
+  Filters, ECDFs, lollipop charts, sized-circle dot plots, and
+  Voronoi/centroid-hull visualisations. Per-lithic detail page with
+  side-by-side labeled image and Voronoi diagram, raw metrics table, and the
+  full per-lithic JSON document.
+- **Per-lithic JSON export** — `--export_json` writes one JSON document per
+  image alongside the CSV, with the full hierarchy of surfaces, scars, arrows,
+  and Voronoi metrics.
+- **Real-world calibration via scale bars** — comprehensive scale-bar
+  calibration from CSV metadata; areas and linear dimensions are converted
+  from pixels to mm. CSV `calibration_method` column records `scale_bar` or
+  `pixels` per row.
+- **Cortex detection and texture analysis** — identifies and quantifies cortex
+  regions on dorsal surfaces, with configurable sensitivity via CLI
+  (`--cortex_sensitivity`, `--disable_cortex_detection`) and `config.yaml`.
+- **Scar adjacency analysis** — distance-based detection of scar
+  border-sharing relationships, written out as per-scar complexity counts.
+- **Voronoi tessellation** restricted to the dorsal surface, with per-cell
+  area output and centroid convex hull metrics.
+- **Lateral surface convexity analysis** and distance measurements.
+- **Aspect ratio, perimeter, max-length, and max-width** metrics on every
+  contour.
+- **Extensive YAML configuration** — single `config.yaml` exposes 18
+  documented sections covering every pipeline stage (DPI-aware preprocessing,
+  thresholding, normalization, grayscale conversion, morphological closing,
+  logging, contour filtering, arrow detection and integration, surface
+  classification, symmetry analysis, lateral analysis, Voronoi analysis,
+  visualization, cortex detection, scar complexity, data export, scale
+  calibration). Every option has inline comments describing its effect,
+  typical range, and recommended defaults.
+- **Comprehensive `pylithics --help`** — every flag is documented with
+  examples and tuning guidance for each pipeline stage.
+- **End-to-end pipeline, batch-processing, and error-scenario test suites**.
+- **MkDocs documentation site** with installation guide, user guide, CLI
+  reference, and troubleshooting.
 - **The Voronoi cells and the convex hull as separate images (`pylithics`).**
   `--voronoi_images` (setting `voronoi_analysis.images`) chooses any of `combined` (the
   default, as before: `_voronoi.png`), `voronoi` (the cells only:
@@ -348,7 +297,158 @@ alone will not create it. Reinstall with `pip install . --upgrade`.
 - **`--explore PATH`** opens the dashboard for a results folder without
   analysing. A bare `--explore` still analyses and then opens.
 
+### Changed
+- **CLI rebuilt** with rich-styled logging; focused INFO-by-default console
+  output and a `--verbose` flag for deep trace.
+- **Arrow detection rebuilt** as an object-oriented, DPI-aware pipeline with
+  hierarchy-independent detection logic and improved cortex exclusion.
+- **Surface classification** rewritten for archaeological accuracy with
+  surface-based child-feature classification.
+- **Width/height** measurements replaced with Y-axis-aligned **technical
+  length and width**.
+- **Configuration loader** rebuilt with validation, caching, and dependency
+  inversion. CLI flags override YAML values; YAML values override built-in
+  defaults.
+- **Image-analysis pipeline** split into dedicated modules: contour
+  processing, symmetry analysis, visualization, Voronoi analysis, arrow
+  integration, contour metrics, surface classification.
+- **All oversized functions decomposed**; type hints and PEP 8 docstrings
+  added throughout.
+- **Tests consolidated and tightened** with stronger numerical assertions and
+  real geometric invariants in place of loose `isinstance` checks.
+- **README** rewritten with v2 announcement and quick-start commands.
+- **One command installs everything: `pip install .`.** The PDF reader (pypdfium2) and
+  the text reader (RapidOCR 3, with its models, which work with no network) are now
+  standard dependencies, and the separate `--no-deps` install step is gone. PyLithics
+  now uses the standard `opencv-python-headless` build in place of
+  `opencv-contrib-python-headless`: the line thinning is done in NumPy (the same
+  skeleton, pixel for pixel) and the upscaling models run in OpenCV's standard `dnn`
+  module with a depth-to-space layer that PyLithics supplies (the same pixels as the
+  contrib build, to one grey level). Cuts and analyses of the test project are
+  identical before and after. The `pdf` and `ocr` extras stay, empty or unchanged, so
+  older install commands still work. An environment with the contrib build must remove
+  it first; the installation page gives the command.
+- **Both commands give their run time.** The closing line says how long the run took,
+  on the screen and in the log: "35/35 images analysed with no errors in 1 min 12 s",
+  "Done in 9 s: 4 page(s) -> ...". The progress bars show the elapsed time first and
+  shorten the file name, never the times, in a narrow terminal.
+- **The dashboard text is in Simplified Technical English.** The chart explanations,
+  the messages and the check text are rewritten to the ASD-STE100 rules. The error
+  for a missing results folder now gives the correct command,
+  `pylithics --explore <results folder>`. The cortex tile says that a letter such as C
+  also marks cortex.
+- **The overlay outlines every detected arrow.** The outline was looked for among
+  the nested contours of the crop and drawn only when one held the arrow's
+  points, so most arrows found on the working copy had none. Each arrow now
+  carries the outline of the mark the detector measured, in source pixels, and
+  the overlay draws that.
+- **The dorsal face is the one with the scars.** The two faces of a flake are
+  drawn at the same size, and the largest outline won by a few pixels; on the
+  test PDF the plain face was called dorsal and every scar was dropped. Of the
+  outlines within the tolerance of the largest, the one with more child contours
+  is now dorsal; area decides only when the counts are equal. The ventral test
+  measures the tolerance against the larger of the two outlines.
+- **The scale question says what is missing (`pylithics`).** The question asked
+  when rows have no scale value now says that the value is the printed length
+  of the bar, in millimetres, typed by the user, and that a `scale_id` alone is
+  not enough, so a project cut by `pylithics-pages` is not read as "no scales".
+- **Dependencies** — `requirements.txt` lists only what the package needs to run.
+  The test tools (`pytest`, `pytest-cov`, `psutil`, `pyflakes`, `pydocstyle`) are
+  the `dev` extra and the documentation tools (`mkdocs`, `mkdocs-material`,
+  `pymdown-extensions`) the `docs` extra: `pip install -e ".[dev,docs]"`.
+  `setup.py` uses the SPDX licence `GPL-3.0-or-later` and ships the config,
+  model and sample data folders without build warnings.
+- **Travis CI removed** — the configuration, the README badge and the
+  CONTRIBUTING text. The last build was in April 2025.
+- **`.gitignore`** cut to the rules this project uses.
+- **Python 3.10 or later is necessary** (was 3.8). The package is developed and
+  tested on 3.12. The installation guide and the troubleshooting page name the
+  contrib build of OpenCV, the only build with the upscaling module, and tell
+  Apple Silicon users to check that Python is a native build: an Intel build
+  runs through Rosetta and the upscaler is three times slower.
+- **Crop padding is 10 px** (was 20). A scale crop still holds its caption,
+  which is joined to the bar before the crop is cut.
+- **One flat project folder for both commands.** `pylithics-pages` writes
+  `images/`, `scales/`, `pages_manifest.csv` and `meta_data.csv` into the project
+  folder itself (formerly `processed_pages/`), so the whole workflow is
+  `pylithics-pages --data_dir X` then `pylithics --data_dir X`.
+- **`processed_images/` is renamed `results/`.** The analysis output, the log
+  and the optional `json/` folder now live in `<data_dir>/results/`.
+- `pylithics-pages` adds to a project that already holds images and a
+  `meta_data.csv`: crops go beside the images, rows go after the user's rows
+  (a `flag` column is added if missing), and a page whose crop name is taken
+  is refused whole. Every run cuts every plate: a plate cut before has its
+  crops and rows replaced (typed scale values are kept), a new plate is added,
+  and a crop the new run does not make is removed. There is no `--force`.
+- Sample data: `setup.py` ships only `sample_plate.png`; the research corpus and
+  all pipeline output are gitignored.
+
 ### Fixed
+- Conversion factor not applied to area measurements when scale-bar
+  calibration was active.
+- Cortex being mistaken for arrows by the arrow-detection pipeline.
+- Arrow detection returning `False` instead of `None` on triangle-height
+  validation failure.
+- Image format being appended twice in some output filenames.
+- Index-out-of-bounds error in contour processing for edge cases.
+- Division by zero on very small contours (minimum-area threshold added).
+- `image_analysis` not loading configuration in some entry paths.
+- Various morphological-closing config-missing edge cases handled gracefully.
+- **Labels on the labelled image are inside their outline.** A curved scar, such as a
+  crescent of cortex along an edge, has its centroid outside the shape, and its dot
+  and label were drawn there. The dot is now at the point deepest inside the outline
+  when the centroid is outside it. The centroid in the CSV does not change.
+- **The scale is measured on the bar, not on its caption.** `pylithics` took the
+  bounding box of every dark pixel in the scale image, and the caption that
+  `pylithics-pages` keeps in the crop ("cm", "5 cm") lay inside it: on the test
+  project 32 of 35 scales measured 6 percent too long, one 12.5 percent, and
+  every millimetre value was that much too small. `pylithics-pages` now records
+  the bar's own box in `pages_manifest.csv` and `meta_data.csv` (`scale_box`),
+  and `pylithics` starts its search there. The bar is the largest piece of ink by
+  pixel count and the solid blocks in line with it, as thick and at least half as
+  long, a missing block apart at most; a caption, a numeral, a speck or a frame
+  around the scale is left out.
+
+- **A page-wide rule is not a scale bar (`pylithics-pages`).** On a journal
+  article the rule under the running header, 0.88 of the page wide, scored
+  just above the threshold on every page. `scale_bars.classifier.max_long_side`
+  falls from `0.9` to `0.5`: no labelled bar is wider than 0.44 of its page.
+  The classifier threshold rises from `0.4` to `0.6`, and the model is
+  retrained with 771 labelled candidates from the article's pages: held out
+  on 153 pages, 2 false bars and 16 missed of 168, against 13 and 11 at 0.4.
+  A caption joins a bar's crop only within three bar heights of it, and a bar
+  fused with a drawing is exported alone.
+
+- **A scar that holds an arrow is no longer cortex (`pylithics`).** The stippling
+  test was a density of small ink pieces with no count, so in a scar under
+  5,000 pixels one piece passed it, and an arrow is one piece. Cortex now needs
+  at least `cortex_detection.min_stipple_pieces` small pieces (default 3; also
+  `--min_stipple_pieces N`). On the research corpus 775 of 832 cortex marks held
+  one or two pieces, and 252 arrows were lost behind them.
+- **A missing project folder is reported, not created.** Both commands
+  stop with "the folder ... does not exist" when `--data_dir` names a folder
+  that is not there, before any log file or `results/` folder is made.
+  When the project folder holds no page and no PDF, `pylithics-pages` says
+  where the pages go.
+- **Small crops no longer lose their lines in preprocessing (`pylithics`)** — a
+  drawing cut from a PDF figure at 150 to 300 pixels wide came out of
+  thresholding as a few dots: the fixed threshold of 127 dropped grey outlines,
+  and the blur and closing kernels grew with the working-resolution factor to
+  21 and 12 pixels, wider than the strokes. Now the threshold is found from the
+  image (`thresholding.method: auto`, Otsu kept between `threshold_value` and
+  `threshold_ceiling`; it rises above 127 only when the grey it adds is thin,
+  so a shaded surface stays open), the blur and the closing are sized from the
+  measured stroke width (half a stroke and one stroke, never larger than
+  before), a DPI tag outside 50 to 1200 is treated as absent, and the contour
+  size filter is at most `contour_filtering.min_area_share` of the image area
+  (default one ten-thousandth), so a small arrow is kept and a speck is not.
+  On a 270-pixel Gadeb flake with seven arrows, zero were found before and four
+  after; large scans are unchanged.
+- **`symmetry_analysis.enabled` and `voronoi_analysis.enabled` now work (`pylithics`)** —
+  both flags were in `config.yaml` and the documentation but the code did not read
+  them. Set to `false`, the stage is skipped: its CSV columns are `NA` and no
+  `_voronoi.png` is written. New switches `--disable_symmetry_analysis` and
+  `--disable_voronoi_analysis` do the same for one run.
 - **An orphaned crop locked its page out of every run.** A crop written by a
   run that stopped before the manifest was saved had no manifest row, so the
   next run took it for the user's own file and refused the page, every time.
@@ -387,118 +487,17 @@ alone will not create it. Reinstall with `pip install . --upgrade`.
   **`--arrow_debug`** wrote nothing; **`--show_thresholded_images`** did
   nothing. All three now write under `results/`.
 
-### Changed
-- **Python 3.10 or later is necessary** (was 3.8). The package is developed and
-  tested on 3.12. The installation guide and the troubleshooting page name the
-  contrib build of OpenCV, the only build with the upscaling module, and tell
-  Apple Silicon users to check that Python is a native build: an Intel build
-  runs through Rosetta and the upscaler is three times slower.
-- **Crop padding is 10 px** (was 20). A scale crop still holds its caption,
-  which is joined to the bar before the crop is cut.
-- **One flat project folder for both commands.** `pylithics-pages` writes
-  `images/`, `scales/`, `pages_manifest.csv` and `meta_data.csv` into the project
-  folder itself (formerly `processed_pages/`), so the whole workflow is
-  `pylithics-pages --data_dir X` then `pylithics --data_dir X`.
-- **`processed_images/` is renamed `results/`.** The analysis output, the log
-  and the optional `json/` folder now live in `<data_dir>/results/`.
-- `pylithics-pages` adds to a project that already holds images and a
-  `meta_data.csv`: crops go beside the images, rows go after the user's rows
-  (a `flag` column is added if missing), and a page whose crop name is taken
-  is refused whole. Every run cuts every plate: a plate cut before has its
-  crops and rows replaced (typed scale values are kept), a new plate is added,
-  and a crop the new run does not make is removed. There is no `--force`.
-- Sample data: `setup.py` ships only `sample_plate.png`; the research corpus and
-  all pipeline output are gitignored.
-
-### Notes
-- The sample project `pylithics/data` holds both hand-cropped images and a
-  sample plate in `pages/`, so `pylithics-pages --data_dir pylithics/data`
-  followed by `pylithics --data_dir pylithics/data` exercises the whole chain.
-
-## [2.0.0] - 2026-06-21
-
-Major rewrite. PyLithics 2.0 introduces an interactive Streamlit dashboard, a
-rich-styled CLI, per-lithic JSON export, real-world scale calibration via
-scale-bar detection, cortex texture analysis, and a fully modularised codebase
-with substantially expanded test coverage.
-
-### Added
-- **Interactive results dashboard** — Streamlit app for exploring processed
-  metrics with tabs for Size & shape, Symmetry, Scars, and Spatial analyses.
-  Filters, ECDFs, lollipop charts, sized-circle dot plots, and
-  Voronoi/centroid-hull visualisations. Per-lithic detail page with
-  side-by-side labeled image and Voronoi diagram, raw metrics table, and the
-  full per-lithic JSON document.
-- **Per-lithic JSON export** — `--export_json` writes one JSON document per
-  image alongside the CSV, with the full hierarchy of surfaces, scars, arrows,
-  and Voronoi metrics.
-- **Real-world calibration via scale bars** — comprehensive scale-bar
-  calibration from CSV metadata; areas and linear dimensions are converted
-  from pixels to mm. CSV `calibration_method` column records `scale_bar` or
-  `pixels` per row.
-- **Cortex detection and texture analysis** — identifies and quantifies cortex
-  regions on dorsal surfaces, with configurable sensitivity via CLI
-  (`--cortex_sensitivity`, `--disable_cortex_detection`) and `config.yaml`.
-- **Scar adjacency analysis** — distance-based detection of scar
-  border-sharing relationships, written out as per-scar complexity counts.
-- **Voronoi tessellation** restricted to the dorsal surface, with per-cell
-  area output and centroid convex hull metrics.
-- **Lateral surface convexity analysis** and distance measurements.
-- **Aspect ratio, perimeter, max-length, and max-width** metrics on every
-  contour.
-- **Extensive YAML configuration** — single `config.yaml` exposes 18
-  documented sections covering every pipeline stage (DPI-aware preprocessing,
-  thresholding, normalization, grayscale conversion, morphological closing,
-  logging, contour filtering, arrow detection and integration, surface
-  classification, symmetry analysis, lateral analysis, Voronoi analysis,
-  visualization, cortex detection, scar complexity, data export, scale
-  calibration). Every option has inline comments describing its effect,
-  typical range, and recommended defaults.
-- **Comprehensive `pylithics --help`** — every flag is documented with
-  examples and tuning guidance for each pipeline stage.
-- **End-to-end pipeline, batch-processing, and error-scenario test suites**.
-- **MkDocs documentation site** with installation guide, user guide, CLI
-  reference, and troubleshooting.
-
-### Changed
-- **CLI rebuilt** with rich-styled logging; focused INFO-by-default console
-  output and a `--verbose` flag for deep trace.
-- **Arrow detection rebuilt** as an object-oriented, DPI-aware pipeline with
-  hierarchy-independent detection logic and improved cortex exclusion.
-- **Surface classification** rewritten for archaeological accuracy with
-  surface-based child-feature classification.
-- **Width/height** measurements replaced with Y-axis-aligned **technical
-  length and width**.
-- **Configuration loader** rebuilt with validation, caching, and dependency
-  inversion. CLI flags override YAML values; YAML values override built-in
-  defaults.
-- **Image-analysis pipeline** split into dedicated modules: contour
-  processing, symmetry analysis, visualization, Voronoi analysis, arrow
-  integration, contour metrics, surface classification.
-- **All oversized functions decomposed**; type hints and PEP 8 docstrings
-  added throughout.
-- **Tests consolidated and tightened** with stronger numerical assertions and
-  real geometric invariants in place of loose `isinstance` checks.
-- **README** rewritten with v2 announcement and quick-start commands.
-
-### Fixed
-- Conversion factor not applied to area measurements when scale-bar
-  calibration was active.
-- Cortex being mistaken for arrows by the arrow-detection pipeline.
-- Arrow detection returning `False` instead of `None` on triangle-height
-  validation failure.
-- Image format being appended twice in some output filenames.
-- Index-out-of-bounds error in contour processing for edge cases.
-- Division by zero on very small contours (minimum-area threshold added).
-- `image_analysis` not loading configuration in some entry paths.
-- Various morphological-closing config-missing edge cases handled gracefully.
-
 ### Removed
 - Legacy debug directory creation from arrow integration.
 - Unused `lru_cache` getters and dead code across multiple modules.
 - Duplicate filter function and unused `load_config` from utilities.
 - Old CNN-based arrow detection infrastructure (replaced by the
   hierarchy-independent geometric pipeline).
+
+### Notes
+- The sample project `pylithics/data` holds both hand-cropped images and a
+  sample plate in `pages/`, so `pylithics-pages --data_dir pylithics/data`
+  followed by `pylithics --data_dir pylithics/data` exercises the whole chain.
 
 ## [1.0.0] - 2022-01-24
 

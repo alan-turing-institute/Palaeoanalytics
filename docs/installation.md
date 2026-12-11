@@ -164,40 +164,28 @@ pip install .
 This command:
 
 - Installs the PyLithics package
-- Installs the dependencies in `requirements.txt`, including the
-  contrib build of OpenCV (`opencv-contrib-python-headless`)
+- Installs the dependencies in `requirements.txt`: among them OpenCV
+  (`opencv-python-headless`), the PDF reader (pypdfium2) and the text
+  reader (RapidOCR, with its models)
 - Makes the `pylithics` and `pylithics-pages` commands available
 
-!!! note "An environment with the plain OpenCV build"
-    If `opencv-python-headless` or `opencv-python` is already in your
-    environment, remove it first. You cannot install two builds of OpenCV
-    together.
+!!! note "An environment with a different OpenCV build"
+    If your environment has `opencv-python`, `opencv-contrib-python` or
+    `opencv-contrib-python-headless` (an earlier PyLithics used it),
+    remove it first. Two builds of OpenCV share one `cv2` folder and
+    break it.
 
     ```bash
-    pip uninstall opencv-python-headless opencv-python
+    pip uninstall opencv-python opencv-contrib-python opencv-contrib-python-headless
     pip install .
     ```
 
-To read the identifiers printed on published plates, install the
-optional OCR package too. Two commands:
+The text reader reads the identifiers on published plates, the text in
+boxes that are not artefacts, and a letter C that marks cortex. It works
+with no network: its models are in the package.
 
-```bash
-pip install ".[ocr]"
-pip install --no-deps "rapidocr_onnxruntime>=1.3,<2"
-```
-
-The second command has `--no-deps` on purpose. RapidOCR asks for the
-plain OpenCV package by name. You cannot install that package together
-with the contrib package that PyLithics uses. The first command installs
-the other packages that RapidOCR needs.
-
-To read PDF files in `pages/`, install the `pdf` extra too:
-
-```bash
-pip install ".[pdf]"
-```
-
-This installs pypdfium2. No other program is necessary. See [PDF
+PyLithics reads PDF files in `pages/` with pypdfium2. `pip install .`
+installs it. No other program is necessary. See [PDF
 input](user-guide/page-segmentation.md#pdf-input).
 
 ## Step 5: Make sure that the installation is correct
@@ -353,8 +341,8 @@ pip install . -v
 If OpenCV does not install:
 
 ```bash
-# Install OpenCV first (the contrib build)
-pip install opencv-contrib-python-headless>=4.8.0
+# Remove every OpenCV build first
+pip uninstall opencv-python opencv-python-headless opencv-contrib-python opencv-contrib-python-headless
 
 # Then install PyLithics
 pip install .
