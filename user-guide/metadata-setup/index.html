@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://alan-turing-institute.github.io/Palaeoanalytics/user-guide/metadata-setup/">
       
       
-        <link rel="prev" href="../image-requirements/">
+        <link rel="prev" href="../working-resolution/">
       
       
         <link rel="next" href="../basic-usage/">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -515,6 +515,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../page-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working from Published Plates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../image-requirements/" class="md-nav__link">
         
   
@@ -522,7 +550,35 @@
   <span class="md-ellipsis">
     
   
-    Image Requirements
+    Prepare Your Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../working-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Resolution
   
 
     
@@ -614,10 +670,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#csv-file-structure" class="md-nav__link">
+  <a href="#the-csv-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CSV File Structure
+        The CSV file
       
     </span>
   </a>
@@ -625,22 +681,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scale-calibration-methods" class="md-nav__link">
+  <a href="#calibration-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scale Calibration Methods
+        Calibration methods
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Scale Calibration Methods">
+    <nav class="md-nav" aria-label="Calibration methods">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#1-scale-bar-detection-recommended" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Scale Bar Detection (Recommended)
+        1. Scale bar detection (recommended)
       
     </span>
   </a>
@@ -648,10 +704,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-pixel-measurements-fallback" class="md-nav__link">
+  <a href="#2-pixel-measurements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Pixel Measurements (Fallback)
+        2. Pixel measurements
       
     </span>
   </a>
@@ -664,22 +720,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#understanding-scale-relationships" class="md-nav__link">
+  <a href="#scales-and-images" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Understanding Scale Relationships
+        Scales and images
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Understanding Scale Relationships">
+    <nav class="md-nav" aria-label="Scales and images">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#one-scale-multiple-images" class="md-nav__link">
+  <a href="#one-scale-for-many-images" class="md-nav__link">
     <span class="md-ellipsis">
       
-        One Scale, Multiple Images
+        One scale for many images
       
     </span>
   </a>
@@ -687,10 +743,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#individual-scales" class="md-nav__link">
+  <a href="#one-scale-for-each-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Individual Scales
+        One scale for each image
       
     </span>
   </a>
@@ -701,7 +757,7 @@
   <a href="#mixed-calibration-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mixed Calibration Methods
+        Mixed calibration methods
       
     </span>
   </a>
@@ -709,10 +765,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scale-bar-detection-examples" class="md-nav__link">
+  <a href="#scale-bar-styles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scale Bar Detection Examples
+        Scale bar styles
       
     </span>
   </a>
@@ -725,22 +781,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#directory-organization" class="md-nav__link">
+  <a href="#the-directory-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Directory Organization
+        The directory structure
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Directory Organization">
+    <nav class="md-nav" aria-label="The directory structure">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#standard-structure" class="md-nav__link">
+  <a href="#the-standard-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Standard Structure
+        The standard structure
       
     </span>
   </a>
@@ -748,10 +804,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#file-naming-conventions" class="md-nav__link">
+  <a href="#filenames" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File Naming Conventions
+        Filenames
       
     </span>
   </a>
@@ -759,10 +815,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#csv-file-encoding-issues" class="md-nav__link">
+  <a href="#csv-encoding" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CSV File Encoding Issues
+        CSV encoding
       
     </span>
   </a>
@@ -775,22 +831,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scale-value-determination" class="md-nav__link">
+  <a href="#the-scale-value" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scale Value Determination
+        The scale value
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Scale Value Determination">
+    <nav class="md-nav" aria-label="The scale value">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#understanding-the-scale-column" class="md-nav__link">
+  <a href="#the-scale-column" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Understanding the Scale Column
+        The scale column
       
     </span>
   </a>
@@ -798,10 +854,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#measuring-unknown-scales" class="md-nav__link">
+  <a href="#a-scale-bar-with-no-value" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Measuring Unknown Scales
+        A scale bar with no value
       
     </span>
   </a>
@@ -809,22 +865,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#missing-scale-images" class="md-nav__link">
+  <a href="#no-scale-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Missing Scale Images
+        No scale image
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Missing Scale Images">
+    <nav class="md-nav" aria-label="No scale image">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#automatic-pixel-fallback" class="md-nav__link">
+  <a href="#pixel-measurements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automatic Pixel Fallback
+        Pixel measurements
       
     </span>
   </a>
@@ -832,10 +888,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#force-pixel-measurements" class="md-nav__link">
+  <a href="#pixel-measurements-for-all-images" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Force Pixel Measurements
+        Pixel measurements for all images
       
     </span>
   </a>
@@ -856,7 +912,7 @@
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next Steps
+        Next steps
       
     </span>
   </a>
@@ -942,7 +998,7 @@
   <span class="md-ellipsis">
     
   
-    Loading Outputs (Python / R)
+    Loading Outputs (Python / R / SPSS)
   
 
     
@@ -1261,233 +1317,293 @@
 
 <h1 id="metadata-setup">Metadata Setup<a class="headerlink" href="#metadata-setup" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>The metadata CSV file is essential for linking your lithic images to their scale references. PyLithics uses this information for its automatic scale calibration system, which detects and measures scale bars to convert pixel measurements to real-world units (millimeters).</p>
-<h2 id="csv-file-structure">CSV File Structure<a class="headerlink" href="#csv-file-structure" title="Permanent link">&para;</a></h2>
-<p>Your metadata CSV must contain these three columns:</p>
+<p>The metadata CSV file connects each lithic image to its scale image.
+PyLithics uses it for the scale calibration. The calibration finds and
+measures the scale bar, and changes the measurements from pixels to
+millimetres.</p>
+<div class="admonition danger">
+<p class="admonition-title">The project folder rule</p>
+<p><code>--data_dir</code> is a folder that contains these three items, with
+these exact names:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;your folder&gt;/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── images/          the lithic images
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── scales/          the scale bar images
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>└── meta_data.csv    which scale goes with which image
+</code></pre></div>
+<p>The folder can have any name and can be anywhere. You cannot
+change the three names inside it. PyLithics writes the analysis to a fourth
+item, <code>results/</code>, in the same folder.</p>
+</div>
+<h2 id="the-csv-file">The CSV file<a class="headerlink" href="#the-csv-file" title="Permanent link">&para;</a></h2>
+<p>The metadata CSV file has these columns:</p>
 <table>
 <thead>
 <tr>
 <th>Column</th>
 <th>Description</th>
-<th>Required</th>
+<th>Necessary</th>
 <th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>image_id</code></td>
-<td>Filename of the lithic image</td>
+<td>The filename of the lithic image</td>
 <td>Yes</td>
 <td><code>artifact_001.png</code></td>
 </tr>
 <tr>
 <td><code>scale_id</code></td>
-<td>Filename of the scale image</td>
+<td>The filename of the scale image</td>
 <td>No*</td>
 <td><code>scale_001.png</code></td>
 </tr>
 <tr>
 <td><code>scale</code></td>
-<td>Scale measurement in millimeters</td>
+<td>The length of the scale bar, in millimetres</td>
 <td>No*</td>
 <td><code>50</code></td>
 </tr>
+<tr>
+<td><code>flag</code></td>
+<td>Written by <code>pylithics-pages</code>. A note for you to examine. It does not stop the analysis.</td>
+<td>No</td>
+<td><code>several_scales</code></td>
+</tr>
+<tr>
+<td><code>ignore_box</code></td>
+<td>Written by <code>pylithics-pages</code>. A region of the image, <code>x0 y0 x1 y1</code> in pixels. The analysis sets this region to paper before it looks for contours. The region is the identifier that stays in the crop.</td>
+<td>No</td>
+<td><code>212 8 231 30</code></td>
+</tr>
+<tr>
+<td><code>scale_box</code></td>
+<td>Written by <code>pylithics-pages</code>. The box of the bar in the scale image, <code>x0 y0 x1 y1</code> in pixels. The box does not include the caption. The analysis starts its search for the bar inside this box. With or without the box, the bar is the largest piece of ink and the solid blocks in line with it. The bar is never a caption.</td>
+<td>No</td>
+<td><code>10 10 217 24</code></td>
+</tr>
 </tbody>
 </table>
-<p>*Required for scale bar calibration. Optional if using pixel measurements only.</p>
-<h2 id="scale-calibration-methods">Scale Calibration Methods<a class="headerlink" href="#scale-calibration-methods" title="Permanent link">&para;</a></h2>
-<p>PyLithics uses a simple two-option calibration system:</p>
-<h3 id="1-scale-bar-detection-recommended">1. Scale Bar Detection (Recommended)<a class="headerlink" href="#1-scale-bar-detection-recommended" title="Permanent link">&para;</a></h3>
+<p>*Necessary for scale bar calibration. Not necessary for pixel
+measurements. For a row with no <code>scale</code> value, PyLithics can measure
+only in pixels. <code>pylithics</code> asks once before it does that.</p>
+<p>Name the file <code>meta_data.csv</code> and keep it in the project folder. Then
+<code>pylithics --data_dir &lt;project&gt;</code> finds it. For a file with a different
+name or location, use <code>--meta_file</code>.</p>
+<p>When you start from published plates, <code>pylithics-pages</code> writes this
+file for you. It fills in the <code>flag</code> column. See
+<a href="../page-segmentation/#meta_datacsv">meta_data.csv</a>.</p>
+<h2 id="calibration-methods">Calibration methods<a class="headerlink" href="#calibration-methods" title="Permanent link">&para;</a></h2>
+<p>PyLithics has two calibration methods:</p>
+<h3 id="1-scale-bar-detection-recommended">1. Scale bar detection (recommended)<a class="headerlink" href="#1-scale-bar-detection-recommended" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>How it works</strong>: PyLithics automatically detects and measures scale bars in scale images</li>
-<li><strong>Requirements</strong>: <code>scale_id</code> and <code>scale</code> columns must be provided</li>
-<li><strong>Supported formats</strong>: Horizontal/vertical bars, segmented bars, bars with tick marks</li>
-<li><strong>Accuracy</strong>: Highest precision for real-world measurements</li>
+<li><strong>Method</strong>: PyLithics finds and measures the scale bar in the scale image</li>
+<li><strong>Necessary</strong>: the <code>scale_id</code> and <code>scale</code> columns</li>
+<li><strong>Scale bar styles</strong>: horizontal and vertical bars, segmented bars, bars with tick marks</li>
+<li><strong>Accuracy</strong>: the best accuracy for measurements in millimetres</li>
 </ul>
-<h3 id="2-pixel-measurements-fallback">2. Pixel Measurements (Fallback)<a class="headerlink" href="#2-pixel-measurements-fallback" title="Permanent link">&para;</a></h3>
+<h3 id="2-pixel-measurements">2. Pixel measurements<a class="headerlink" href="#2-pixel-measurements" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>How it works</strong>: Raw pixel measurements when no scale calibration is available</li>
-<li><strong>Requirements</strong>: None - always works</li>
-<li><strong>Accuracy</strong>: Relative measurements only, no real-world units</li>
+<li><strong>Method</strong>: the measurements are in pixels, with no calibration</li>
+<li><strong>Necessary</strong>: nothing. This method always operates</li>
+<li><strong>Accuracy</strong>: relative measurements only, with no real-world units</li>
 </ul>
 <div class="admonition info">
-<p class="admonition-title">Why No DPI Fallback?</p>
-<p>DPI metadata is unreliable because scanners often don't scan at exact DPI settings, values can be estimated rather than measured, and there's no way to verify accuracy. PyLithics focuses on either precise scale bar measurement or clear pixel-based relative measurements.</p>
+<p class="admonition-title">Why there is no DPI calibration</p>
+<p>DPI metadata is not reliable. A scanner does not always scan at
+the DPI it shows. The value can be an estimate. There is no way to
+make sure that it is correct. PyLithics uses a measured scale bar,
+or clear pixel measurements.</p>
 </div>
-<h2 id="understanding-scale-relationships">Understanding Scale Relationships<a class="headerlink" href="#understanding-scale-relationships" title="Permanent link">&para;</a></h2>
+<h2 id="scales-and-images">Scales and images<a class="headerlink" href="#scales-and-images" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
-<p class="admonition-title">Critical for Accuracy</p>
-<p>Scale images must be scanned at the same DPI as their corresponding lithic images. Mismatched DPI between scales and images will lead to incorrect measurements and compromise your analysis results.</p>
+<p class="admonition-title">Necessary for accuracy</p>
+<p>Scan a scale image at the same DPI as its lithic image. If the DPI
+of the scale and the DPI of the image are different, the
+measurements are wrong.</p>
 </div>
-<h3 id="one-scale-multiple-images">One Scale, Multiple Images<a class="headerlink" href="#one-scale-multiple-images" title="Permanent link">&para;</a></h3>
-<p>A single scale image can be used for multiple artifacts if they were all drawn at the same scale:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>image_id,scale_id,scale
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>flake_001.png,scale_50.png,50
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>flake_002.png,scale_50.png,50
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>flake_003.png,scale_50.png,50
-</code></pre></div>
-<h3 id="individual-scales">Individual Scales<a class="headerlink" href="#individual-scales" title="Permanent link">&para;</a></h3>
-<p>Each artifact can have its own scale if needed:</p>
+<h3 id="one-scale-for-many-images">One scale for many images<a class="headerlink" href="#one-scale-for-many-images" title="Permanent link">&para;</a></h3>
+<p>You can use one scale image for many artefacts, if all the artefacts
+have the same drawing scale:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>image_id,scale_id,scale
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>large_biface.png,scale_50.png,50
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>small_flake.png,scale_5.png,5
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>medium_core.png,scale_20.png,20
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>flake_001.png,scale_50.png,50
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>flake_002.png,scale_50.png,50
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>flake_003.png,scale_50.png,50
 </code></pre></div>
-<h3 id="mixed-calibration-methods">Mixed Calibration Methods<a class="headerlink" href="#mixed-calibration-methods" title="Permanent link">&para;</a></h3>
-<p>You can mix calibration methods within a single dataset:</p>
+<h3 id="one-scale-for-each-image">One scale for each image<a class="headerlink" href="#one-scale-for-each-image" title="Permanent link">&para;</a></h3>
+<p>Each artefact can have its own scale:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>image_id,scale_id,scale
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>artifact_001.png,scale_10.png,10    # Scale bar detection
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>artifact_002.png,,                  # Pixel measurements (empty scale columns)
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>artifact_003.png,scale_10.png,10    # Scale bar detection
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>artifact_004.png,,                  # Pixel measurements
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>large_biface.png,scale_50.png,50
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>small_flake.png,scale_5.png,5
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>medium_core.png,scale_20.png,20
 </code></pre></div>
-<h3 id="scale-bar-detection-examples">Scale Bar Detection Examples<a class="headerlink" href="#scale-bar-detection-examples" title="Permanent link">&para;</a></h3>
-<p>PyLithics can detect various scale bar styles:</p>
+<h3 id="mixed-calibration-methods">Mixed calibration methods<a class="headerlink" href="#mixed-calibration-methods" title="Permanent link">&para;</a></h3>
+<p>You can mix the calibration methods in one data set:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>image_id,scale_id,scale
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>artifact_001.png,scale_10.png,10    # Scale bar detection
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>artifact_002.png,,                  # Pixel measurements (empty scale columns)
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>artifact_003.png,scale_10.png,10    # Scale bar detection
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>artifact_004.png,,                  # Pixel measurements
+</code></pre></div>
+<h3 id="scale-bar-styles">Scale bar styles<a class="headerlink" href="#scale-bar-styles" title="Permanent link">&para;</a></h3>
+<p>PyLithics finds these scale bar styles:</p>
 <ul>
-<li><strong>Simple horizontal/vertical lines</strong></li>
-<li><strong>Segmented scale bars</strong> (alternating black/white segments)</li>
+<li><strong>Simple horizontal and vertical lines</strong></li>
+<li><strong>Segmented scale bars</strong> (black and white segments)</li>
 <li><strong>Scale bars with tick marks</strong></li>
-<li><strong>Scale bars with brackets or end markers</strong></li>
+<li><strong>Scale bars with brackets or end marks</strong></li>
 </ul>
 <div class="admonition tip">
-<p class="admonition-title">Scale Bar Tips</p>
+<p class="admonition-title">Scale bars</p>
 <ul>
-<li>Ensure scale bars are clearly visible with good contrast</li>
-<li>Black scale bars on white backgrounds work best</li>
+<li>Make sure that the scale bar is clear, with high contrast</li>
+<li>A black scale bar on a white background is best</li>
 <li>PyLithics measures the longest dimension (horizontal or vertical)</li>
-<li>Complex scale bar designs may require manual verification</li>
+<li>Examine the result for a scale bar with an unusual design</li>
 </ul>
 </div>
-<h2 id="directory-organization">Directory Organization<a class="headerlink" href="#directory-organization" title="Permanent link">&para;</a></h2>
-<h3 id="standard-structure">Standard Structure<a class="headerlink" href="#standard-structure" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pylithics/
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>└── data/
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    ├── meta_data.csv         # Your metadata file
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    ├── images/               # Lithic illustrations for analysis
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    │   ├── artifact_001.png
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    │   ├── artifact_002.png
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    │   └── artifact_003.png
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    └── scales/               # Scale bar images
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        ├── scale_001.png
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        └── scale_002.png
+<h2 id="the-directory-structure">The directory structure<a class="headerlink" href="#the-directory-structure" title="Permanent link">&para;</a></h2>
+<h3 id="the-standard-structure">The standard structure<a class="headerlink" href="#the-standard-structure" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>my_project/                   # --data_dir
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>├── meta_data.csv             # Your metadata file
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>├── images/                   # The lithic illustrations
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>│   ├── artifact_001.png
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>│   ├── artifact_002.png
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>│   └── artifact_003.png
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>├── scales/                   # The scale bar images
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>│   ├── scale_001.png
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>│   └── scale_002.png
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>└── results/                  # pylithics writes the analysis here
 </code></pre></div>
-<h3 id="file-naming-conventions">File Naming Conventions<a class="headerlink" href="#file-naming-conventions" title="Permanent link">&para;</a></h3>
-<p>Proper file naming ensures compatibility across different operating systems and prevents processing errors:</p>
-<p>✅ <strong>Good Naming</strong>:</p>
+<h3 id="filenames">Filenames<a class="headerlink" href="#filenames" title="Permanent link">&para;</a></h3>
+<p>Good filenames operate on all operating systems and prevent errors:</p>
+<p>✅ <strong>Good</strong>:</p>
 <ul>
 <li><code>lithic_001.png</code></li>
 <li><code>artifact_A1.png</code></li>
 <li><code>flake_site1_layer2.png</code></li>
 </ul>
-<p><strong>Why these work well:</strong></p>
+<p><strong>Why these are good:</strong></p>
 <ul>
-<li>Compatible with all operating systems (Windows, Mac, Linux)</li>
-<li>Easy to reference in CSV files without escaping</li>
-<li>Sort properly in file browsers</li>
-<li>Prevent command-line issues</li>
+<li>They operate on Windows, Mac and Linux</li>
+<li>They go in a CSV file without quotation marks</li>
+<li>They sort correctly in a file browser</li>
+<li>They cause no problems on the command line</li>
 </ul>
-<p>❌ <strong>Avoid</strong>:</p>
+<p>❌ <strong>Not good</strong>:</p>
 <ul>
-<li>Spaces: <code>artifact 001.png</code> → Can cause parsing errors in CSV and command-line</li>
-<li>Special characters: <code>artifact#1.png</code> → May be interpreted as comments or commands</li>
-<li>Very long names: <code>artifact_from_excavation_unit_4_level_3_find_number_127.png</code> → Can exceed system path limits</li>
+<li>Spaces: <code>artifact 001.png</code> → can cause errors in the CSV and on the command line</li>
+<li>Special characters: <code>artifact#1.png</code> → the shell can read them as comments or commands</li>
+<li>Very long names: <code>artifact_from_excavation_unit_4_level_3_find_number_127.png</code> → can be longer than the system limit</li>
 </ul>
-<p><strong>Note</strong>: While these naming issues won't stop PyLithics from running, they may cause unexpected behavior, require extra quoting in commands, or create confusion when debugging. Following good naming conventions ensures smooth, predictable processing.</p>
+<p><strong>Note</strong>: These names do not stop PyLithics. But they can cause
+unexpected results. They can make quotation marks necessary in
+commands. They can make a problem more difficult to find.</p>
 <div class="admonition tip">
-<p class="admonition-title">Best Practice</p>
-<p>Use underscores instead of spaces, keep names descriptive but concise, and include sequential numbering for easy sorting.</p>
+<p class="admonition-title">Recommended</p>
+<p>Use underscores, not spaces. Keep the names short but clear. Use
+sequential numbers, so that the files sort correctly.</p>
 </div>
-<h3 id="csv-file-encoding-issues">CSV File Encoding Issues<a class="headerlink" href="#csv-file-encoding-issues" title="Permanent link">&para;</a></h3>
+<h3 id="csv-encoding">CSV encoding<a class="headerlink" href="#csv-encoding" title="Permanent link">&para;</a></h3>
 <div class="admonition warning">
-<p class="admonition-title">Excel CSV UTF-8 Problem</p>
-<p><strong>Avoid saving CSV files as "CSV UTF-8" from Excel</strong> - this adds an invisible Byte Order Mark (BOM) character that prevents PyLithics from recognizing column headers.</p>
+<p class="admonition-title">Excel CSV UTF-8</p>
+<p><strong>Do not keep a CSV file as "CSV UTF-8" from Excel.</strong> This format
+adds a Byte Order Mark (BOM), a character that you cannot see. The
+BOM prevents PyLithics from reading the column headers.</p>
 </div>
-<p><strong>Common Error</strong>: <code>Missing required column in metadata: image_id</code> (even when the column exists)</p>
-<p><strong>Solutions</strong>:</p>
+<p><strong>The error</strong>: <code>The metadata has no image_id column.</code> (when the column is there)</p>
+<p><strong>Procedure</strong>:</p>
 <ol>
-<li><strong>Excel Users</strong>: Save as "CSV (Comma delimited) (*.csv)" instead of "CSV UTF-8"</li>
-<li><strong>Remove BOM</strong>: If you already have a UTF-8 CSV with BOM, remove it:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># On Mac/Linux</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">&#39;1s/^\xEF\xBB\xBF//&#39;</span><span class="w"> </span>your_metadata.csv
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># On Windows (PowerShell)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="o">(</span>Get-Content<span class="w"> </span>your_metadata.csv<span class="w"> </span>-Raw<span class="o">)</span><span class="w"> </span>-replace<span class="w"> </span><span class="s1">&#39;\ufeff&#39;</span>,<span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>Set-Content<span class="w"> </span>your_metadata.csv
+<li><strong>Excel</strong>: keep the file as "CSV (Comma delimited) (*.csv)", not "CSV UTF-8"</li>
+<li><strong>Remove the BOM</strong> from a UTF-8 CSV file:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Mac/Linux</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">'1s/^\xEF\xBB\xBF//'</span><span class="w"> </span>your_metadata.csv
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Windows (PowerShell)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="o">(</span>Get-Content<span class="w"> </span>your_metadata.csv<span class="w"> </span>-Raw<span class="o">)</span><span class="w"> </span>-replace<span class="w"> </span><span class="s1">'﻿'</span>,<span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>Set-Content<span class="w"> </span>your_metadata.csv
 </code></pre></div></li>
-<li><strong>Use Text Editors</strong>: Save CSV files with VS Code, Sublime Text, or similar editors</li>
-<li><strong>Verify Encoding</strong>: Check that your CSV file starts directly with <code>image_id</code>, not <code>﻿image_id</code></li>
+<li><strong>Text editors</strong>: keep CSV files with VS Code, Sublime Text or a similar editor</li>
+<li><strong>Examine the encoding</strong>: make sure that the CSV file starts with <code>image_id</code>, not <code>﻿image_id</code></li>
 </ol>
-<h2 id="scale-value-determination">Scale Value Determination<a class="headerlink" href="#scale-value-determination" title="Permanent link">&para;</a></h2>
-<h3 id="understanding-the-scale-column">Understanding the Scale Column<a class="headerlink" href="#understanding-the-scale-column" title="Permanent link">&para;</a></h3>
-<p>The <code>scale</code> value represents how many millimeters the scale bar represents in the real world.</p>
+<h2 id="the-scale-value">The scale value<a class="headerlink" href="#the-scale-value" title="Permanent link">&para;</a></h2>
+<h3 id="the-scale-column">The <code>scale</code> column<a class="headerlink" href="#the-scale-column" title="Permanent link">&para;</a></h3>
+<p>The <code>scale</code> value is the real length of the scale bar, in millimetres.</p>
 <p>Examples:</p>
 <ul>
-<li>A 1cm scale bar → <code>scale: 10</code></li>
-<li>A 5cm scale bar → <code>scale: 50</code></li>
-<li>A 2cm scale bar → <code>scale: 20</code></li>
+<li>A scale bar of 1 cm → <code>scale: 10</code></li>
+<li>A scale bar of 5 cm → <code>scale: 50</code></li>
+<li>A scale bar of 2 cm → <code>scale: 20</code></li>
 </ul>
-<h3 id="measuring-unknown-scales">Measuring Unknown Scales<a class="headerlink" href="#measuring-unknown-scales" title="Permanent link">&para;</a></h3>
-<p>If the scale value is not labeled:</p>
+<h3 id="a-scale-bar-with-no-value">A scale bar with no value<a class="headerlink" href="#a-scale-bar-with-no-value" title="Permanent link">&para;</a></h3>
+<p>If the publication does not give the value of the scale bar:</p>
 <ol>
-<li>Identify any reference measurements in the publication</li>
-<li>Measure a known dimension on the artifact</li>
-<li>Use the ratio to calculate the scale value</li>
-<li>Verify with multiple measurements</li>
+<li>Find a known measurement in the publication</li>
+<li>Measure that dimension on the artefact</li>
+<li>Calculate the scale value from the ratio</li>
+<li>Make sure of the value with more than one measurement</li>
 </ol>
-<h3 id="missing-scale-images">Missing Scale Images<a class="headerlink" href="#missing-scale-images" title="Permanent link">&para;</a></h3>
-<p>PyLithics can handle missing scale information:</p>
-<h4 id="automatic-pixel-fallback">Automatic Pixel Fallback<a class="headerlink" href="#automatic-pixel-fallback" title="Permanent link">&para;</a></h4>
-<p>If scale bars aren't available, PyLithics automatically uses pixel measurements:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>image_id,scale_id,scale
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>artifact_001.png,,     # Empty scale columns - will use pixels
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>artifact_002.png,,     # Empty scale columns - will use pixels
+<h3 id="no-scale-image">No scale image<a class="headerlink" href="#no-scale-image" title="Permanent link">&para;</a></h3>
+<p>PyLithics operates without scale information:</p>
+<h4 id="pixel-measurements">Pixel measurements<a class="headerlink" href="#pixel-measurements" title="Permanent link">&para;</a></h4>
+<p>If there is no scale bar, PyLithics uses pixel measurements:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>image_id,scale_id,scale
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>artifact_001.png,,     # Empty scale columns: pixel measurements
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>artifact_002.png,,     # Empty scale columns: pixel measurements
 </code></pre></div>
-<h4 id="force-pixel-measurements">Force Pixel Measurements<a class="headerlink" href="#force-pixel-measurements" title="Permanent link">&para;</a></h4>
-<p>To disable all calibration and use pixel measurements:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Run without any calibration</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pylithics<span class="w"> </span>--data_dir<span class="w"> </span>./artifacts<span class="w"> </span>--meta_file<span class="w"> </span>./metadata.csv<span class="w"> </span>--disable_scale_calibration
+<h4 id="pixel-measurements-for-all-images">Pixel measurements for all images<a class="headerlink" href="#pixel-measurements-for-all-images" title="Permanent link">&para;</a></h4>
+<p>To set all calibration off and use pixel measurements:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># No calibration</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>pylithics<span class="w"> </span>--data_dir<span class="w"> </span>./artifacts<span class="w"> </span>--disable_scale_calibration
 </code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Pixel-Only Measurements</p>
-<p>Without scale calibration, all measurements will be in pixels. This limits comparative analysis between different image sources and prevents real-world metric interpretation.</p>
+<p class="admonition-title">Pixel measurements</p>
+<p>Without scale calibration, all measurements are in pixels. You
+cannot compare images from different sources. You cannot read the
+measurements in real-world units.</p>
 </div>
 <div class="admonition note">
-<p class="admonition-title">Calibration Method Tracking</p>
-<p>PyLithics automatically tracks which calibration method was used for each image in the output CSV (<code>calibration_method</code> column: either <code>scale_bar</code> or <code>pixels</code>), allowing you to validate measurement accuracy and identify potential issues.</p>
-<p>Internally the pipeline distinguishes <strong>three</strong> calibration states, which it normalises to <strong>two</strong> for the CSV column:</p>
+<p class="admonition-title">The calibration method in the results</p>
+<p>PyLithics writes the calibration method of each image in the
+CSV file of results (the column <code>calibration_method</code>: <code>scale_bar</code> or
+<code>pixels</code>). Use it to make sure that the measurements are correct.</p>
+<p>The pipeline has <strong>three</strong> calibration states. It writes them as
+<strong>two</strong> values in the CSV column:</p>
 <table>
 <thead>
 <tr>
 <th>Internal state</th>
 <th>CSV value</th>
-<th>What it means</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>scale_bar</code></td>
 <td><code>scale_bar</code></td>
-<td>A scale image was provided and the scale bar was detected; measurements are in millimetres.</td>
+<td>You gave a scale image and PyLithics found the scale bar. The measurements are in millimetres.</td>
 </tr>
 <tr>
 <td><code>pixels_no_scale</code></td>
 <td><code>pixels</code></td>
-<td>No scale image was provided (or <code>--force_pixels</code> / <code>--disable_scale_calibration</code> was used).</td>
+<td>You gave no scale image, or you used <code>--force_pixels</code> or <code>--disable_scale_calibration</code>.</td>
 </tr>
 <tr>
 <td><code>pixels_detection_failed</code></td>
 <td><code>pixels</code></td>
-<td>A scale image was provided but PyLithics could not detect the scale bar; falls back to pixel measurements. The underlying reason is logged as a <code>WARNING</code>.</td>
+<td>You gave a scale image, but PyLithics did not find the scale bar. The measurements are in pixels. The log gives the reason as a <code>WARNING</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>If you see <code>pixels</code> in the CSV for a lithic that should have been calibrated, check the log for a <code>WARNING</code> to find out which of the two pixel-fallback cases applied.</p>
+<p>If the CSV shows <code>pixels</code> for a lithic that has a scale, read the
+<code>WARNING</code> in the log. It tells you which of the two pixel cases
+applies.</p>
 </div>
-<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<p>With your metadata file prepared:</p>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p>When your metadata file is ready:</p>
 <ol>
-<li><a href="../basic-usage/">Learn basic usage</a> - Run your first analysis</li>
-<li><a href="../basic-usage/#configuration-options">Configure settings</a> - Customize processing</li>
-<li><a href="../outputs/">Understand outputs</a> - Interpret results</li>
+<li><a href="../basic-usage/">Basic usage</a> — start your first analysis</li>
+<li><a href="../basic-usage/#configuration">Configuration</a> — set the analysis parameters</li>
+<li><a href="../outputs/">Outputs</a> — read the results</li>
 </ol>
 
 
@@ -1546,10 +1662,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

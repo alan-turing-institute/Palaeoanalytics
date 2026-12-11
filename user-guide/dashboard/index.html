@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -515,6 +515,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../page-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working from Published Plates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../image-requirements/" class="md-nav__link">
         
   
@@ -522,7 +550,35 @@
   <span class="md-ellipsis">
     
   
-    Image Requirements
+    Prepare Your Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../working-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Resolution
   
 
     
@@ -634,7 +690,7 @@
   <span class="md-ellipsis">
     
   
-    Loading Outputs (Python / R)
+    Loading Outputs (Python / R / SPSS)
   
 
     
@@ -715,10 +771,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#launching" class="md-nav__link">
+  <a href="#open-the-dashboard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Launching
+        Open the dashboard
       
     </span>
   </a>
@@ -770,16 +826,27 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#4-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Review
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#cross-platform-notes" class="md-nav__link">
+  <a href="#export-the-dashboard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cross-platform notes
+        Export the dashboard
       
     </span>
   </a>
@@ -787,10 +854,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#when-the-dashboard-is-the-wrong-tool" class="md-nav__link">
+  <a href="#operating-systems" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When the dashboard is the wrong tool
+        Operating systems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-dashboard-is-not-the-correct-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the dashboard is not the correct tool
       
     </span>
   </a>
@@ -1082,72 +1160,158 @@
 
 
 <h1 id="dashboard">Dashboard<a class="headerlink" href="#dashboard" title="Permanent link">&para;</a></h1>
-<p>PyLithics ships with an interactive dashboard for exploring the results of a batch run. It opens in your default browser and reads from the <code>processed_metrics.csv</code> your normal analysis writes — no extra setup, no separate export step.</p>
-<p>When you analyze, PyLithics writes outputs to <code>&lt;data_dir&gt;/processed/</code>. When you later open the dashboard against an existing run, point <code>--data_dir</code> directly at whichever folder contains the <code>processed_metrics.csv</code> you want to explore — the folder name doesn't have to be <code>processed/</code>, and you can keep multiple runs in separate folders.</p>
-<h2 id="launching">Launching<a class="headerlink" href="#launching" title="Permanent link">&para;</a></h2>
-<p>There is one flag, <code>--explore</code>, with two flows:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># First-time use: analyze and immediately open the dashboard.</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># --data_dir is the project root (contains images/ and scales/);</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># analysis writes outputs to ./assemblage/processed/ and the</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># dashboard opens against that folder automatically.</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>pylithics<span class="w"> </span>--data_dir<span class="w"> </span>./assemblage<span class="w"> </span>--meta_file<span class="w"> </span>./meta.csv<span class="w"> </span>--explore
+<p>PyLithics has a dashboard for the results of a batch. It opens in your
+browser. It reads the <code>processed_metrics.csv</code> that the analysis writes.
+No other setup is necessary.</p>
+<p>The analysis writes its results to <code>&lt;data_dir&gt;/results/</code>. To open the
+dashboard for a previous analysis, give <code>--explore</code> the folder that
+contains the <code>processed_metrics.csv</code> that you want to see. The folder
+can have any name. You can keep more than one analysis, each in its
+own folder.</p>
+<h2 id="open-the-dashboard">Open the dashboard<a class="headerlink" href="#open-the-dashboard" title="Permanent link">&para;</a></h2>
+<p>There is one flag, <code>--explore</code>, with two uses:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># First use: analyse and then open the dashboard.</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># --data_dir is the project folder (with images/, scales/ and</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># meta_data.csv). The analysis writes to ./assemblage/results/, and the</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># dashboard opens for that folder.</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>pylithics<span class="w"> </span>--data_dir<span class="w"> </span>./assemblage<span class="w"> </span>--explore
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Re-open the dashboard later (no re-analysis).</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Both forms of --data_dir work: either the project root,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># or the processed/ folder itself. PyLithics figures it out.</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>pylithics<span class="w"> </span>--data_dir<span class="w"> </span>./assemblage<span class="w"> </span>--explore
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>pylithics<span class="w"> </span>--data_dir<span class="w"> </span>./assemblage/processed<span class="w"> </span>--explore
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Second use: open the dashboard for a previous analysis. No new</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># analysis. Give the folder that contains processed_metrics.csv as the</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># value of --explore. Do not give --data_dir: with --data_dir, the</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># command does the analysis again.</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>pylithics<span class="w"> </span>--explore<span class="w"> </span>./assemblage/results
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>pylithics<span class="w"> </span>--explore<span class="w"> </span>./tanzania_run_2025
 </code></pre></div>
-<p>The dashboard binds to <code>http://localhost:8501</code> by default. Press <code>Ctrl+C</code> in the terminal to stop it.</p>
-<p>When the command starts you'll see a one-line banner and a text progress bar — PyLithics imports a large stack (OpenCV, pandas, Streamlit, Plotly) before the browser opens, and the bar makes that wait visible rather than silent. Once the dashboard subprocess is listening on the port, the bar clears and the URL prints; your default browser opens automatically.</p>
-<p>If you pass <code>--explore</code> without an existing <code>processed_metrics.csv</code> and without <code>--meta_file</code>, PyLithics exits with an error telling you to run analysis first.</p>
+<p>The dashboard is at <code>http://localhost:8501</code> by default. Press <code>Ctrl+C</code>
+in the terminal to stop it.</p>
+<p>When the command starts, it shows one line and a progress bar.
+PyLithics imports large libraries (OpenCV, pandas, Streamlit, Plotly)
+before the browser opens. The progress bar shows this wait. When the
+dashboard is ready, the URL shows and your browser opens.</p>
+<p>If the folder that you give to <code>--explore</code> has no
+<code>processed_metrics.csv</code>, the command stops with an error. Do an
+analysis first.</p>
 <h2 id="pages">Pages<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h2>
-<p>The dashboard has three pages, switchable from the sidebar.</p>
+<p>The dashboard has four pages. Select a page in the sidebar.</p>
 <h3 id="1-overview">1. Overview<a class="headerlink" href="#1-overview" title="Permanent link">&para;</a></h3>
-<p>Top-line headline tiles, each carrying a small status caption — <code>✓ All clear</code> in green when the count is zero and <code>⚠ Review</code> in red when there is something to look at:</p>
+<p>Summary tiles. Each tile has a small status: <code>✓ All clear</code> in green
+when the count is zero, and <code>⚠ Review</code> in red when there is something
+to examine:</p>
 <ul>
-<li><strong>Lithics processed</strong> — total distinct images</li>
-<li><strong>Calibrated (scale_bar)</strong> — how many were measured in real-world units</li>
-<li><strong>Arrow detection rate</strong> — fraction of dorsal scars with a detected arrow</li>
-<li><strong>Cortex prevalence</strong> — fraction of lithics with at least one cortex feature</li>
-<li><strong>Surface types</strong> bar chart — Dorsal / Ventral / Platform / Lateral / Unclassified counts</li>
-<li><strong>Calibration method</strong> pie chart — <code>scale_bar</code> vs <code>pixels</code></li>
+<li><strong>Lithics processed</strong> — the number of images</li>
+<li><strong>Calibrated (scale_bar)</strong> — the number of images measured in millimetres</li>
+<li><strong>Arrow detection rate</strong> — the fraction of dorsal scars with an arrow</li>
+<li><strong>Cortex prevalence</strong> — the fraction of lithics with at least one cortex feature</li>
+<li><strong>Surface types</strong> bar chart — the number of Dorsal, Ventral, Platform, Lateral and Unclassified surfaces</li>
+<li><strong>Calibration method</strong> pie chart — <code>scale_bar</code> and <code>pixels</code></li>
 </ul>
 <h3 id="2-distributions">2. Distributions<a class="headerlink" href="#2-distributions" title="Permanent link">&para;</a></h3>
-<p>Numerical exploration of the assemblage. A filter at the top of the page (surface type and calibration method) applies to every chart below it. The page is organised into four thematic tabs:</p>
-<p><strong>Size &amp; shape.</strong> Raincloud of <code>aspect_ratio</code> by surface, lollipop of <code>perimeter</code> per lithic, length × width scatter (colored by surface type), and a convex-hull-area vs. total-area scatter for shape regularity.</p>
-<p><strong>Symmetry.</strong> Two paired charts on dorsal surfaces only:
-- <em>Signed asymmetry scatter</em> — horizontal vs. vertical bias of each dorsal centroid. Right of the y-axis = right-leaning, above x-axis = top-heavy. (0, 0) is perfect symmetry.
-- <em>Paired ECDFs</em> — cumulative distribution of vertical and horizontal symmetry scores. Each dot is one lithic; hover for the image ID.</p>
-<p><strong>Scars.</strong> Four sections built around the relationships your statistical analyses validated as informative:
-- <em>Scarring relationships</em> — scars-per-dorsal and coverage-% scatters against dorsal area, with a linear fit and red halos on lithics &gt; 2 SD from the trend.
-- <em>Scar complexity</em> — population histogram alongside a per-lithic strip plot (lithics ordered by median complexity).
-- <em>Scar size &amp; shape</em> — paired ECDFs of per-scar <code>total_area</code> (log-x) and <code>aspect_ratio</code>.
-- <em>Scar-size variability</em> — coefficient-of-variation vs. count, separating monotonous from mixed-strategy reduction.</p>
-<p><strong>Spatial.</strong> Three views of how scars are arranged across each dorsal surface:
-- <em>Voronoi cells per dorsal surface</em> — histogram of cell counts.
-- <em>Convex hull area vs dorsal area</em> — scatter showing how the scar-centroid hull grows with surface size.
-- <em>Scar-Centroid Dispersion (Hull Area / Dorsal Area)</em> — sorted lollipop chart of the centroid-hull-to-dorsal-area ratio per lithic.</p>
-<p>Every chart that identifies a specific lithic starts its tooltip with <code>Lithic: &lt;image_id&gt;</code> on the first line, and every analytical chart carries an <code>About this plot</code> expander with a plain-English description of what the visualisation shows and how to read it. Plotly's built-in toolbar (camera icon on hover) downloads any chart as a PNG.</p>
+<p>The numbers of the assemblage. A filter at the top of the page (surface
+type and calibration method) applies to all charts on the page. The
+page has four tabs:</p>
+<p><strong>Size &amp; shape.</strong> Four charts:
+- <em>Raincloud plot</em> — <code>aspect_ratio</code> for each surface type.
+- <em>Lollipop plot</em> — <code>perimeter</code> for each lithic.
+- <em>Scatter plot</em> — length and width, with a colour for each surface type.
+- <em>Scatter plot</em> — convex-hull area and total area, for shape regularity.</p>
+<p><strong>Symmetry.</strong> Two charts, for dorsal surfaces only:
+- <em>Signed asymmetry</em> — the horizontal and vertical offset of each dorsal centroid. Right of the y axis is a right offset. Above the x axis is a top offset. (0, 0) is perfect symmetry.
+- <em>Paired ECDFs</em> — the cumulative distribution of the vertical and horizontal symmetry scores. Each dot is one lithic. Move the pointer over a dot to see the image ID.</p>
+<p><strong>Scars.</strong> Four sections:
+- <em>Scarring relationships</em> — the number of scars and the scar coverage against the dorsal area, with a linear fit. A red circle marks a lithic more than 2 SD from the fit.
+- <em>Scar complexity</em> — a histogram of the population, and a strip plot for each lithic (in the order of the median complexity).
+- <em>Scar size &amp; shape</em> — paired ECDFs of <code>total_area</code> (log x axis) and <code>aspect_ratio</code> for each scar.
+- <em>Scar-size variability</em> — the coefficient of variation against the count. This separates one reduction strategy from mixed strategies.</p>
+<p><strong>Spatial.</strong> Three views of the scar positions on each dorsal surface:
+- <em>Voronoi cells per dorsal surface</em> — a histogram of the cell counts.
+- <em>Convex hull area vs dorsal area</em> — a scatter plot that shows how the hull of the scar centroids increases with the surface size.
+- <em>Scar-Centroid Dispersion (Hull Area / Dorsal Area)</em> — a sorted lollipop plot of the ratio for each lithic.</p>
+<p>Each chart that shows one lithic starts its tooltip with <code>Lithic:
+&lt;image_id&gt;</code>. Each chart has an <code>About this plot</code> section with a
+description of the chart and how to read it. The Plotly toolbar
+(the camera icon) writes a chart as a PNG file.</p>
 <h3 id="3-per-lithic-detail">3. Per-Lithic Detail<a class="headerlink" href="#3-per-lithic-detail" title="Permanent link">&para;</a></h3>
-<p>Drill-down view for a single lithic. Pick an image from the dropdown to see:</p>
+<p>One lithic. Select an image in the list to see:</p>
 <ul>
-<li>The labeled image (<code>*_labeled.png</code>)</li>
+<li>The labelled image (<code>*_labeled.png</code>)</li>
 <li>The Voronoi diagram (<code>*_voronoi.png</code>)</li>
-<li>All CSV rows for that image as a sortable table</li>
-<li>The per-lithic JSON (if you ran with <code>--export_json</code>) as a collapsible tree</li>
+<li>All CSV rows for the image, in a table that you can sort</li>
+<li>The JSON file for the lithic (if you used <code>--export_json</code>), as a tree</li>
 </ul>
-<p>The labeled image and Voronoi diagram are letterboxed to a shared 700×700 square canvas so the two panels always occupy the same on-screen footprint regardless of the source image's aspect ratio. The original PNG files on disk are untouched — the resizing only affects the dashboard display.</p>
-<h2 id="cross-platform-notes">Cross-platform notes<a class="headerlink" href="#cross-platform-notes" title="Permanent link">&para;</a></h2>
-<p>Streamlit and Plotly support Linux, macOS, and Windows. The dashboard launches the same way on all three. If port 8501 is already in use, Streamlit will pick the next free port and tell you in the terminal.</p>
-<h2 id="when-the-dashboard-is-the-wrong-tool">When the dashboard is the wrong tool<a class="headerlink" href="#when-the-dashboard-is-the-wrong-tool" title="Permanent link">&para;</a></h2>
-<p>The dashboard is designed for quick exploration of a single processed batch. If you want to:</p>
+<p>The dashboard shows the labelled image and the Voronoi diagram in a
+700×700 square. Because of this, the two panels always have the same size on the
+screen.
+The PNG files on the disk do not change.</p>
+<h3 id="4-review">4. Review<a class="headerlink" href="#4-review" title="Permanent link">&para;</a></h3>
+<p>What to examine, and why. The page has one section for each Overview
+tile that shows <code>⚠ Review</code>. Each section has three parts:</p>
+<ol>
+<li>What the check means.</li>
+<li>What to do, as numbered steps.</li>
+<li>A table: the image, the item, the value that the check found, and
+   the reason in words, from the numbers of that row. For example: "Width
+   771 against the dorsal's 858, 10.1% apart. The tolerance is 10%."</li>
+</ol>
+<p>The checks with nothing to examine are in one line at the end. The same
+rows are in <code>results/review.csv</code>, which every analysis writes. See
+<a href="../outputs/">Output Files</a> and the review checks in
+<a href="../troubleshooting/#dashboard-review-checks">Troubleshooting</a>.</p>
+<h2 id="export-the-dashboard">Export the dashboard<a class="headerlink" href="#export-the-dashboard" title="Permanent link">&para;</a></h2>
+<p>The <code>Export dashboard</code> control is in the sidebar, under the page list.
+It exports the full dashboard, not one page.</p>
+<ol>
+<li>Click <code>Prepare export</code>. The first time, this takes a few seconds.</li>
+<li>Click one of the three buttons. Each file has the name of the run,
+   which is the name of the project folder. For the project
+   <code>pylithics_test_lithics</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CSV</code></td>
+<td><code>pylithics_test_lithics_report.csv</code></td>
+<td>The Review rows: <code>check</code>, <code>image_id</code>, <code>item</code>, <code>value</code>, <code>reason</code>, <code>what_to_do</code>.</td>
+</tr>
+<tr>
+<td><code>HTML</code></td>
+<td><code>pylithics_test_lithics_report.html</code></td>
+<td>Overview, Distributions and Review in one file. The charts stay interactive. The file opens with no network.</td>
+</tr>
+<tr>
+<td><code>PDF</code></td>
+<td><code>pylithics_test_lithics_report.pdf</code></td>
+<td>The same contents. PyLithics draws the charts again with Matplotlib, from the same data.</td>
+</tr>
+</tbody>
+</table>
+<p>If you give <code>--explore</code> a results folder that has a different name, the
+run name is the name of that folder.</p>
+<p>The report uses all the data. The filters of the Distributions page do
+not apply to it. The report has no page for each lithic: the analysis
+writes the labelled images to <code>results/</code>, and the Per-Lithic Detail page
+shows them.</p>
+<h2 id="operating-systems">Operating systems<a class="headerlink" href="#operating-systems" title="Permanent link">&para;</a></h2>
+<p>Streamlit and Plotly operate on Linux, macOS and Windows. The
+dashboard opens the same way on all three. If port 8501 is in use,
+Streamlit uses the next free port and shows it in the terminal.</p>
+<h2 id="when-the-dashboard-is-not-the-correct-tool">When the dashboard is not the correct tool<a class="headerlink" href="#when-the-dashboard-is-not-the-correct-tool" title="Permanent link">&para;</a></h2>
+<p>The dashboard is for a quick examination of one batch. For these
+tasks, read <code>processed_metrics.csv</code> (or the JSON files from
+<code>--export_json</code>) in R or Python:</p>
 <ul>
-<li>Compare two batches side-by-side</li>
-<li>Produce publication-figure-ready charts</li>
-<li>Run statistical tests across an assemblage</li>
+<li>Compare two batches</li>
+<li>Make charts for a publication</li>
+<li>Do statistical tests on an assemblage</li>
 </ul>
-<p>…load <code>processed_metrics.csv</code> (or the per-lithic JSON files from <code>--export_json</code>) into your usual R or Python workflow. The dashboard is a complement to those workflows, not a replacement.</p>
+<p>The dashboard is an addition to R and Python. It does not replace them.</p>
 
 
 
@@ -1205,10 +1369,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

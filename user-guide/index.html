@@ -16,14 +16,14 @@
         <link rel="prev" href="../installation/">
       
       
-        <link rel="next" href="image-requirements/">
+        <link rel="next" href="page-segmentation/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -547,33 +547,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#welcome-to-the-pylithics-user-guide" class="md-nav__link">
+  <a href="#contents" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Welcome to the PyLithics User Guide
+        Contents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prepare-your-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare Your Images
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#guide-contents" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Guide Contents
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Guide Contents">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#image-requirements" class="md-nav__link">
+  <a href="#working-from-published-plates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Image Requirements
+        Working from Published Plates
       
     </span>
   </a>
@@ -641,10 +641,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
+  <a href="#sequence" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next Steps
+        Sequence
       
     </span>
   </a>
@@ -667,6 +667,34 @@
   
   
     <li class="md-nav__item">
+      <a href="page-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working from Published Plates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="image-requirements/" class="md-nav__link">
         
   
@@ -674,7 +702,35 @@
   <span class="md-ellipsis">
     
   
-    Image Requirements
+    Prepare Your Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="working-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Resolution
   
 
     
@@ -786,7 +842,7 @@
   <span class="md-ellipsis">
     
   
-    Loading Outputs (Python / R)
+    Loading Outputs (Python / R / SPSS)
   
 
     
@@ -1104,70 +1160,74 @@
 
 
 <h1 id="user-guide">User Guide<a class="headerlink" href="#user-guide" title="Permanent link">&para;</a></h1>
-<h2 id="welcome-to-the-pylithics-user-guide">Welcome to the PyLithics User Guide<a class="headerlink" href="#welcome-to-the-pylithics-user-guide" title="Permanent link">&para;</a></h2>
-<p>This comprehensive guide provides step-by-step instructions and best practices to help you get the most out of PyLithics for your lithic analysis.</p>
-<h2 id="guide-contents">Guide Contents<a class="headerlink" href="#guide-contents" title="Permanent link">&para;</a></h2>
-<h3 id="image-requirements"><a href="image-requirements/">Image Requirements</a><a class="headerlink" href="#image-requirements" title="Permanent link">&para;</a></h3>
-<p>Learn about the image specifications and drawing conventions that work best with PyLithics:</p>
+<p>This guide gives the procedures for PyLithics, step by step.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<h3 id="prepare-your-images"><a href="image-requirements/">Prepare Your Images</a><a class="headerlink" href="#prepare-your-images" title="Permanent link">&para;</a></h3>
+<p>The image specifications and drawing conventions that give the best results:</p>
 <ul>
-<li>Supported file formats and resolutions</li>
-<li>Drawing style guidelines</li>
-<li>Orientation requirements</li>
-<li>Scale bar placement</li>
-<li>Tips for optimal results</li>
+<li>File formats and resolutions</li>
+<li>Drawing style</li>
+<li>Orientation</li>
+<li>Scale bar position</li>
+<li>Preparation of images</li>
 </ul>
+<h3 id="working-from-published-plates"><a href="page-segmentation/">Working from Published Plates</a><a class="headerlink" href="#working-from-published-plates" title="Permanent link">&para;</a></h3>
+<p><code>pylithics-pages</code> cuts a published plate into one image for each
+artefact. It writes each scale bar to its own image. It reads the
+identifier printed next to each lithic and names the crop with it. It
+discards captions and legends.</p>
 <h3 id="metadata-setup"><a href="metadata-setup/">Metadata Setup</a><a class="headerlink" href="#metadata-setup" title="Permanent link">&para;</a></h3>
-<p>Understand how to prepare your metadata CSV file and scale calibration:</p>
+<p>How to prepare the metadata CSV file and the scale calibration:</p>
 <ul>
-<li>Required columns and format</li>
-<li>Automatic scale bar detection system</li>
-<li>Automatic fallback to pixel measurements</li>
-<li>Linking images to scales</li>
-<li>Directory structure organization</li>
-<li>Handling missing scales and mixed calibration methods</li>
+<li>The columns and their format</li>
+<li>Scale bar detection</li>
+<li>Pixel measurements when there is no scale bar</li>
+<li>The link between an image and its scale</li>
+<li>The directory structure</li>
+<li>Missing scales and mixed calibration methods</li>
 <li>Example templates</li>
 </ul>
 <h3 id="basic-usage"><a href="basic-usage/">Basic Usage</a><a class="headerlink" href="#basic-usage" title="Permanent link">&para;</a></h3>
-<p>Get started with running PyLithics analyses:</p>
+<p>How to do an analysis:</p>
 <ul>
-<li>Command-line basics</li>
-<li>Essential arguments</li>
+<li>The command line</li>
+<li>The necessary arguments</li>
 <li>Scale calibration examples and options</li>
-<li>Configuration options (config.yaml)</li>
-<li>Understanding the processing pipeline</li>
-<li>Customizing analysis parameters</li>
+<li>The configuration file (<code>config.yaml</code>)</li>
+<li>The pipeline</li>
+<li>Analysis parameters</li>
 </ul>
 <h3 id="outputs"><a href="outputs/">Outputs</a><a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h3>
-<p>Explore all the files and data PyLithics generates:</p>
+<p>The files that PyLithics writes:</p>
 <ul>
-<li>CSV data structure and metrics</li>
-<li>Scale calibration metadata columns</li>
-<li>Labeled visualization images</li>
-<li>Voronoi diagrams</li>
-<li>Log files and debugging output</li>
-<li>Arrow detection results</li>
+<li>The CSV data and its metrics</li>
+<li>The scale calibration columns</li>
+<li>The labelled images</li>
+<li>The Voronoi diagrams</li>
+<li>The log files and the debug files</li>
+<li>The arrow detection results</li>
 </ul>
 <h3 id="dashboard"><a href="dashboard/">Dashboard</a><a class="headerlink" href="#dashboard" title="Permanent link">&para;</a></h3>
-<p>Launch an interactive browser dashboard to explore your results:</p>
+<p>The browser dashboard for your results:</p>
 <ul>
-<li>Overview headline numbers</li>
+<li>Summary numbers</li>
 <li>Distribution histograms with shared filters</li>
-<li>Per-lithic drill-down with the labeled and Voronoi images</li>
+<li>A page for each lithic, with the labelled image and the Voronoi diagram</li>
 </ul>
 <h3 id="glossary"><a href="glossary/">Glossary</a><a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
-<p>Reference for all terms and metrics:</p>
+<p>The terms and metrics:</p>
 <ul>
-<li>Complete list of measurements</li>
-<li>Archaeological terminology</li>
+<li>All measurements</li>
+<li>Archaeological terms</li>
 <li>Technical definitions</li>
-<li>Metric units and calculations</li>
+<li>Units and calculations</li>
 </ul>
-<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="sequence">Sequence<a class="headerlink" href="#sequence" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Start here</strong> → <a href="image-requirements/">Image Requirements</a> - Ensure your images are compatible</li>
-<li><strong>Next</strong> → <a href="metadata-setup/">Metadata Setup</a> - Prepare your CSV file</li>
-<li><strong>Then</strong> → <a href="basic-usage/">Basic Usage</a> - Run your first analysis</li>
-<li><strong>Finally</strong> → <a href="outputs/">Outputs</a> - Understand your results</li>
+<li><strong>Start</strong> → <a href="image-requirements/">Prepare Your Images</a> — make sure that your images are correct</li>
+<li><strong>Next</strong> → <a href="metadata-setup/">Metadata Setup</a> — prepare your CSV file</li>
+<li><strong>Then</strong> → <a href="basic-usage/">Basic Usage</a> — do your first analysis</li>
+<li><strong>Last</strong> → <a href="outputs/">Outputs</a> — read your results</li>
 </ol>
 
 
@@ -1226,10 +1286,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

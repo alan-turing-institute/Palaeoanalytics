@@ -23,18 +23,18 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Loading Outputs (Python / R) - PyLithics</title>
+        <title>Loading Outputs (Python / R / SPSS) - PyLithics</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#loading-pylithics-output-in-python-and-r" class="md-skip">
+        <a href="#read-pylithics-output-in-python-r-and-spss" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Loading Outputs (Python / R)
+              Loading Outputs (Python / R / SPSS)
             
           </span>
         </div>
@@ -515,6 +515,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../page-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working from Published Plates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../image-requirements/" class="md-nav__link">
         
   
@@ -522,7 +550,35 @@
   <span class="md-ellipsis">
     
   
-    Image Requirements
+    Prepare Your Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../working-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Resolution
   
 
     
@@ -643,7 +699,7 @@
   <span class="md-ellipsis">
     
   
-    Loading Outputs (Python / R)
+    Loading Outputs (Python / R / SPSS)
   
 
     
@@ -661,7 +717,7 @@
   <span class="md-ellipsis">
     
   
-    Loading Outputs (Python / R)
+    Loading Outputs (Python / R / SPSS)
   
 
     
@@ -687,22 +743,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#csv-one-row-per-contour" class="md-nav__link">
+  <a href="#csv-one-row-for-each-contour" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CSV: one row per contour
+        CSV: one row for each contour
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="CSV: one row per contour">
+    <nav class="md-nav" aria-label="CSV: one row for each contour">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#row-type-basics" class="md-nav__link">
+  <a href="#parent-and-child-rows" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Row-type basics
+        Parent and child rows
       
     </span>
   </a>
@@ -732,10 +788,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#calibration-awareness" class="md-nav__link">
+  <a href="#spss" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Calibration awareness
+        SPSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration
       
     </span>
   </a>
@@ -748,22 +815,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#json-one-file-per-lithic" class="md-nav__link">
+  <a href="#json-one-file-for-each-lithic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JSON: one file per lithic
+        JSON: one file for each lithic
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="JSON: one file per lithic">
+    <nav class="md-nav" aria-label="JSON: one file for each lithic">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#python-stdlib" class="md-nav__link">
+  <a href="#python-standard-library" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python — stdlib
+        Python — standard library
       
     </span>
   </a>
@@ -771,10 +838,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#python-pandas-flatten-to-one-row-per-scar" class="md-nav__link">
+  <a href="#python-pandas-one-row-for-each-scar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python — pandas (flatten to one row per scar)
+        Python — pandas (one row for each scar)
       
     </span>
   </a>
@@ -798,10 +865,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#when-to-use-which" class="md-nav__link">
+  <a href="#which-format-for-which-task" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When to use which
+        Which format for which task
       
     </span>
   </a>
@@ -1120,150 +1187,211 @@
   
 
 
-<h1 id="loading-pylithics-output-in-python-and-r">Loading PyLithics Output in Python and R<a class="headerlink" href="#loading-pylithics-output-in-python-and-r" title="Permanent link">&para;</a></h1>
-<p>This page shows how to load and work with the two output formats PyLithics writes:</p>
+<h1 id="read-pylithics-output-in-python-r-and-spss">Read PyLithics Output in Python, R and SPSS<a class="headerlink" href="#read-pylithics-output-in-python-r-and-spss" title="Permanent link">&para;</a></h1>
+<p>This page shows how to read the two file formats that PyLithics
+writes:</p>
 <ul>
-<li><strong><code>processed_metrics.csv</code></strong> — long-format table, one row per contour (surface OR scar OR cortex OR edge). Always written.</li>
-<li><strong>Per-lithic JSON</strong> — one nested file per artefact in <code>processed/json/&lt;image_id&gt;.json</code>. Written only when <code>--export_json</code> is set.</li>
+<li><strong><code>processed_metrics.csv</code></strong> — a long-format table, with one row for each contour (a surface, a scar, a cortex area or an edge). PyLithics always writes it.</li>
+<li><strong>One JSON file for each lithic</strong> — in <code>results/json/&lt;image_id&gt;.json</code>. PyLithics writes them only with <code>--export_json</code>.</li>
 </ul>
-<p>Use the CSV for cross-assemblage analysis (every lithic and every feature in one frame). Use the JSON when you need the nested per-lithic structure (e.g. iterating surfaces → features for a single artefact, or feeding a per-lithic web view).</p>
-<h2 id="csv-one-row-per-contour">CSV: one row per contour<a class="headerlink" href="#csv-one-row-per-contour" title="Permanent link">&para;</a></h2>
-<h3 id="row-type-basics">Row-type basics<a class="headerlink" href="#row-type-basics" title="Permanent link">&para;</a></h3>
-<p>Each row is either a <strong>parent</strong> (a classified surface — Dorsal, Ventral, Platform, Lateral) or a <strong>child</strong> (a feature on that surface — scar, edge, cortex). Two columns distinguish them:</p>
+<p>Use the CSV for an analysis across an assemblage, with each lithic and
+each feature in one data frame. Use the JSON for the nested structure of
+one lithic. For example, use it to go through the surfaces and the
+features of one artefact, or for a web page for one lithic.</p>
+<h2 id="csv-one-row-for-each-contour">CSV: one row for each contour<a class="headerlink" href="#csv-one-row-for-each-contour" title="Permanent link">&para;</a></h2>
+<h3 id="parent-and-child-rows">Parent and child rows<a class="headerlink" href="#parent-and-child-rows" title="Permanent link">&para;</a></h3>
+<p>Each row is a <strong>parent</strong> or a <strong>child</strong>. A parent is a classified
+surface: Dorsal, Ventral, Platform or Lateral. A child is a feature on
+that surface: a scar, an edge or a cortex area. Two columns show which:</p>
 <ul>
-<li><code>scar</code> — the contour's own id (e.g. <code>parent 1</code>, <code>scar 1</code>, <code>cortex 1</code>)</li>
-<li><code>parent</code> — the parent surface's id</li>
+<li><code>surface_type</code> — the surface: <code>Dorsal</code>, <code>Ventral</code>, <code>Platform</code>, <code>Lateral</code> or <code>Unclassified</code></li>
+<li><code>surface_feature</code> — for a parent row, the same value as <code>surface_type</code>. For a child row, the feature: <code>scar 1</code>, <code>edge 1</code>, <code>cortex 1</code> and so on.</li>
 </ul>
-<p>If <code>scar == parent</code>, the row is a parent surface. Otherwise it's a child of the named parent.</p>
-<p>Per-row columns that always exist include <code>image_id</code>, <code>surface_type</code>, <code>surface_feature</code>, <code>centroid_x</code>, <code>centroid_y</code>, <code>technical_width</code>, <code>technical_length</code>, <code>total_area</code>. Parent rows also carry the surface-level summaries (<code>scar_count</code>, <code>vertical_symmetry</code>, <code>horizontal_symmetry</code>, <code>voronoi_num_cells</code>, <code>convex_hull_area</code>, etc.) which are <code>NA</code> on child rows. See the <a href="../outputs/">Outputs</a> and <a href="../glossary/">Glossary</a> pages for the full column list.</p>
+<p>If <code>surface_feature == surface_type</code>, the row is a parent surface. If
+not, the row is a child of the surface named in <code>surface_type</code>.</p>
+<p>These columns are in each row: <code>image_id</code>, <code>surface_type</code>,
+<code>surface_feature</code>, <code>centroid_x</code>, <code>centroid_y</code>, <code>technical_width</code>,
+<code>technical_length</code>, <code>total_area</code>. Parent rows also have the surface
+summaries (<code>scar_count</code>, <code>vertical_symmetry</code>, <code>horizontal_symmetry</code>,
+<code>voronoi_num_cells</code>, <code>convex_hull_area</code>, and others). These are <code>NA</code> in
+child rows. See <a href="../outputs/">Outputs</a> and <a href="../glossary/">Glossary</a> for
+all columns.</p>
 <h3 id="python-pandas">Python — pandas<a class="headerlink" href="#python-pandas" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;processed/processed_metrics.csv&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"results/processed_metrics.csv"</span><span class="p">)</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># All surfaces (parent rows)</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">surfaces</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;scar&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;parent&quot;</span><span class="p">]]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">surfaces</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"surface_feature"</span><span class="p">]</span> <span class="o">==</span> <span class="n">df</span><span class="p">[</span><span class="s2">"surface_type"</span><span class="p">]]</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># All scars on dorsal surfaces, across the whole assemblage</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">dorsal_parents</span> <span class="o">=</span> <span class="n">surfaces</span><span class="p">[</span><span class="n">surfaces</span><span class="p">[</span><span class="s2">&quot;surface_type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Dorsal&quot;</span><span class="p">]</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">dorsal_scars</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">dorsal_parents</span><span class="p">[[</span><span class="s2">&quot;image_id&quot;</span><span class="p">,</span> <span class="s2">&quot;scar&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;scar&quot;</span><span class="p">:</span> <span class="s2">&quot;parent&quot;</span><span class="p">}),</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;image_id&quot;</span><span class="p">,</span> <span class="s2">&quot;parent&quot;</span><span class="p">],</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">)</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">dorsal_scars</span> <span class="o">=</span> <span class="n">dorsal_scars</span><span class="p">[</span><span class="n">dorsal_scars</span><span class="p">[</span><span class="s2">&quot;scar&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">dorsal_scars</span><span class="p">[</span><span class="s2">&quot;parent&quot;</span><span class="p">]]</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># Mean scar area per lithic (dorsal only)</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">per_lithic_mean</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">dorsal_scars</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;image_id&quot;</span><span class="p">)[</span><span class="s2">&quot;total_area&quot;</span><span class="p">]</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">&quot;mean_dorsal_scar_area&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># All scars on dorsal surfaces, for the full assemblage</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">dorsal_scars</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"surface_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Dorsal"</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"surface_feature"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"scar"</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">]</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># The mean scar area for each lithic (dorsal only)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">per_lithic_mean</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">dorsal_scars</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)[</span><span class="s2">"total_area"</span><span class="p">]</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"mean_dorsal_scar_area"</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="r-tidyverse">R — tidyverse<a class="headerlink" href="#r-tidyverse" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">readr</span><span class="p">)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nf">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_csv</span><span class="p">(</span><span class="s">&quot;processed/processed_metrics.csv&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_csv</span><span class="p">(</span><span class="s">"results/processed_metrics.csv"</span><span class="p">)</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># All surfaces (parent rows)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">surfaces</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="n">scar</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">surfaces</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="n">surface_feature</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">surface_type</span><span class="p">)</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># Scars on dorsal surfaces</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">dorsal_parents</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">surfaces</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="n">surface_type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;Dorsal&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">dorsal_scars</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">%&gt;%</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span><span class="nf">inner_join</span><span class="p">(</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">dorsal_parents</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="n">image_id</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scar</span><span class="p">),</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;image_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;parent&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="nf">filter</span><span class="p">(</span><span class="n">scar</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="c1"># Mean dorsal scar area per lithic</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">per_lithic_mean</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dorsal_scars</span><span class="w"> </span><span class="o">%&gt;%</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">  </span><span class="nf">group_by</span><span class="p">(</span><span class="n">image_id</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="nf">summarise</span><span class="p">(</span><span class="n">mean_dorsal_scar_area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">total_area</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">dorsal_scars</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">%&gt;%</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="nf">filter</span><span class="p">(</span><span class="n">surface_type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Dorsal"</span><span class="p">,</span><span class="w"> </span><span class="nf">startsWith</span><span class="p">(</span><span class="n">surface_feature</span><span class="p">,</span><span class="w"> </span><span class="s">"scar"</span><span class="p">))</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># The mean dorsal scar area for each lithic</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">per_lithic_mean</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dorsal_scars</span><span class="w"> </span><span class="o">%&gt;%</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">  </span><span class="nf">group_by</span><span class="p">(</span><span class="n">image_id</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="nf">summarise</span><span class="p">(</span><span class="n">mean_dorsal_scar_area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">total_area</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span>
 </code></pre></div>
-<h3 id="calibration-awareness">Calibration awareness<a class="headerlink" href="#calibration-awareness" title="Permanent link">&para;</a></h3>
-<p>Linear measurements (<code>technical_width</code>, <code>total_area</code>, <code>voronoi_cell_area</code>, etc.) are in <strong>millimetres</strong> when scale-bar calibration succeeded and in <strong>pixels</strong> otherwise. Always check <code>calibration_method</code> before mixing values:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">mm_rows</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;calibration_method&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;scale_bar&quot;</span><span class="p">]</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">px_rows</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;calibration_method&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="p">[</span><span class="s2">&quot;pixels_no_scale&quot;</span><span class="p">,</span> <span class="s2">&quot;pixels_detection_failed&quot;</span><span class="p">]</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)]</span>
+<h3 id="spss">SPSS<a class="headerlink" href="#spss" title="Permanent link">&para;</a></h3>
+<p>SPSS reads the CSV with the import wizard. Missing values in the CSV
+are the text <code>NA</code>. SPSS reads each column that contains <code>NA</code> as a
+string variable, not a numeric variable. The procedure below imports
+the file and then changes those columns to numeric.</p>
+<p><strong>Import the CSV</strong>:</p>
+<ol>
+<li>Select <strong>File &gt; Import Data &gt; CSV Data</strong>.</li>
+<li>Select <code>processed_metrics.csv</code> and click <strong>Open</strong>.</li>
+<li>In the dialog, make sure that the options have these values:<ul>
+<li><strong>First line contains variable names</strong>: on</li>
+<li><strong>Delimiter between values</strong>: comma</li>
+<li><strong>Decimal symbol</strong>: period</li>
+<li><strong>Text qualifier</strong>: double quote</li>
+</ul>
+</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><strong>Change the numeric columns</strong>. Paste this syntax into a Syntax window
+and start it. <code>ALTER TYPE</code> changes each <code>NA</code> to a system-missing
+value. The <code>TO</code> ranges use the column order of the CSV.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ALTER TYPE scar_count TO lateral_convexity (F12.4).
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ALTER TYPE cortex_area TO scar_complexity (F12.4).
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ALTER TYPE arrow_angle (F12.4).
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ALTER TYPE pixels_per_mm TO scale_confidence (F12.4).
 </code></pre></div>
-<h2 id="json-one-file-per-lithic">JSON: one file per lithic<a class="headerlink" href="#json-one-file-per-lithic" title="Permanent link">&para;</a></h2>
-<p>Each JSON file under <code>processed/json/&lt;image_stem&gt;.json</code> is a single object with this shape:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>schema_version
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>image_id
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>calibration   { method, pixels_per_mm, scale_confidence }
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>surfaces      [ list of surface objects, each with: ]
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>              surface_type, surface_feature,
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>              centroid_x, centroid_y, technical_width, technical_length, total_area,
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>              scar_count,                              (only on Dorsal)
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>              voronoi { num_cells, cell_area, convex_hull_* },
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>              symmetry { top_area, bottom_area, vertical_symmetry, horizontal_symmetry },
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>              lateral_convexity,
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>              features [ list of feature objects (scars, cortex, edges, arrows) ]
+<p><code>is_cortex</code> and <code>has_arrow</code> stay as string variables with the values
+<code>True</code> and <code>False</code>. If your CSV has the optional arrow geometry columns
+(see <a href="../glossary/#arrows">Glossary</a>), add them to the
+syntax.</p>
+<p><strong>The same analysis as above</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>* Parent rows: the surface name is in both columns.
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>COMPUTE is_surface = (surface_feature = surface_type).
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>* Scars on dorsal surfaces.
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>COMPUTE is_dorsal_scar =
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    (surface_type = "Dorsal" AND CHAR.INDEX(surface_feature, "scar") = 1).
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>EXECUTE.
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>* The mean dorsal scar area for each lithic, in a new dataset.
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>DATASET NAME metrics.
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>DATASET COPY dorsal_scars.
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>DATASET ACTIVATE dorsal_scars.
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>SELECT IF is_dorsal_scar = 1.
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>AGGREGATE
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    /OUTFILE=*
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    /BREAK=image_id
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    /mean_dorsal_scar_area = MEAN(total_area).
 </code></pre></div>
-<h3 id="python-stdlib">Python — stdlib<a class="headerlink" href="#python-stdlib" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">records</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;processed/json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.json&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">]</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># Total scar count across all lithics</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">total_scars</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">surface</span><span class="p">[</span><span class="s2">&quot;scar_count&quot;</span><span class="p">]</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="k">for</span> <span class="n">rec</span> <span class="ow">in</span> <span class="n">records</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">for</span> <span class="n">surface</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;surfaces&quot;</span><span class="p">]</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="k">if</span> <span class="n">surface</span><span class="p">[</span><span class="s2">&quot;scar_count&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="p">)</span>
+<p>The aggregated dataset <code>dorsal_scars</code> has one row for each lithic. The
+dataset <code>metrics</code> keeps all rows.</p>
+<h3 id="calibration">Calibration<a class="headerlink" href="#calibration" title="Permanent link">&para;</a></h3>
+<p>Measurements (<code>technical_width</code>, <code>total_area</code>, <code>voronoi_cell_area</code>, and
+others) are in <strong>millimetres</strong> when the scale bar calibration is
+correct, and in <strong>pixels</strong> when it is not. Examine <code>calibration_method</code>
+before you mix values:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">mm_rows</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"calibration_method"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"scale_bar"</span><span class="p">]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">px_rows</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"calibration_method"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"pixels"</span><span class="p">]</span>
 </code></pre></div>
-<h3 id="python-pandas-flatten-to-one-row-per-scar">Python — pandas (flatten to one row per scar)<a class="headerlink" href="#python-pandas-flatten-to-one-row-per-scar" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;processed/json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.json&quot;</span><span class="p">):</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">rec</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="k">for</span> <span class="n">surface</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;surfaces&quot;</span><span class="p">]:</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="k">for</span> <span class="n">feat</span> <span class="ow">in</span> <span class="n">surface</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;features&quot;</span><span class="p">,</span> <span class="p">[]):</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>                <span class="s2">&quot;image_id&quot;</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">&quot;image_id&quot;</span><span class="p">],</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>                <span class="s2">&quot;surface_type&quot;</span><span class="p">:</span> <span class="n">surface</span><span class="p">[</span><span class="s2">&quot;surface_type&quot;</span><span class="p">],</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>                <span class="s2">&quot;surface_feature&quot;</span><span class="p">:</span> <span class="n">feat</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;surface_feature&quot;</span><span class="p">),</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>                <span class="s2">&quot;total_area&quot;</span><span class="p">:</span> <span class="n">feat</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;total_area&quot;</span><span class="p">),</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>            <span class="p">})</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">scars_long</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<p>In SPSS: <code>SELECT IF calibration_method = "scale_bar".</code></p>
+<h2 id="json-one-file-for-each-lithic">JSON: one file for each lithic<a class="headerlink" href="#json-one-file-for-each-lithic" title="Permanent link">&para;</a></h2>
+<p>Each JSON file in <code>results/json/&lt;image_stem&gt;.json</code> is one
+object with this structure. SPSS does not read these files. Use the
+CSV in SPSS.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>schema_version
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>image_id
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>calibration   { method, pixels_per_mm, scale_confidence }
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>surfaces      [ a list of surface objects, each with: ]
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>              surface_type, surface_feature,
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>              centroid_x, centroid_y, technical_width, technical_length, total_area,
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>              scar_count,                              (Dorsal only)
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>              voronoi { num_cells, cell_area, convex_hull_* },
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>              symmetry { top_area, bottom_area, vertical_symmetry, horizontal_symmetry },
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>              lateral_convexity,
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>              features [ a list of feature objects (scars, cortex, edges, arrows) ]
+</code></pre></div>
+<h3 id="python-standard-library">Python — standard library<a class="headerlink" href="#python-standard-library" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">records</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"results/json"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.json"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">]</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1"># The total number of scars for all lithics</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">total_scars</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">surface</span><span class="p">[</span><span class="s2">"scar_count"</span><span class="p">]</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">for</span> <span class="n">rec</span> <span class="ow">in</span> <span class="n">records</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="k">for</span> <span class="n">surface</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"surfaces"</span><span class="p">]</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="k">if</span> <span class="n">surface</span><span class="p">[</span><span class="s2">"scar_count"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="python-pandas-one-row-for-each-scar">Python — pandas (one row for each scar)<a class="headerlink" href="#python-pandas-one-row-for-each-scar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"results/json"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.json"</span><span class="p">):</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">rec</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="k">for</span> <span class="n">surface</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"surfaces"</span><span class="p">]:</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="k">for</span> <span class="n">feat</span> <span class="ow">in</span> <span class="n">surface</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"features"</span><span class="p">,</span> <span class="p">[]):</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>                <span class="s2">"image_id"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">],</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>                <span class="s2">"surface_type"</span><span class="p">:</span> <span class="n">surface</span><span class="p">[</span><span class="s2">"surface_type"</span><span class="p">],</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>                <span class="s2">"surface_feature"</span><span class="p">:</span> <span class="n">feat</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"surface_feature"</span><span class="p">),</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>                <span class="s2">"total_area"</span><span class="p">:</span> <span class="n">feat</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"total_area"</span><span class="p">),</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>            <span class="p">})</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="n">scars_long</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="r-jsonlite">R — jsonlite<a class="headerlink" href="#r-jsonlite" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">jsonlite</span><span class="p">)</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nf">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nf">library</span><span class="p">(</span><span class="n">purrr</span><span class="p">)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">paths</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list.files</span><span class="p">(</span><span class="s">&quot;processed/json&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;\\.json$&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">full.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">records</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span><span class="w"> </span><span class="n">fromJSON</span><span class="p">,</span><span class="w"> </span><span class="n">simplifyVector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># Flatten to one row per scar across the whole assemblage</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">scars_long</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">map_dfr</span><span class="p">(</span><span class="n">records</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">  </span><span class="nf">map_dfr</span><span class="p">(</span><span class="n">rec</span><span class="o">$</span><span class="n">surfaces</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">surface</span><span class="o">$</span><span class="n">features</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="kr">return</span><span class="p">(</span><span class="kc">NULL</span><span class="p">)</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="nf">map_dfr</span><span class="p">(</span><span class="n">surface</span><span class="o">$</span><span class="n">features</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">feat</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">      </span><span class="nf">tibble</span><span class="p">(</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">        </span><span class="n">image_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rec</span><span class="o">$</span><span class="n">image_id</span><span class="p">,</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">        </span><span class="n">surface_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">surface</span><span class="o">$</span><span class="n">surface_type</span><span class="p">,</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">        </span><span class="n">surface_feature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">feat</span><span class="o">$</span><span class="n">surface_feature</span><span class="w"> </span><span class="o">%||%</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">        </span><span class="n">total_area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">feat</span><span class="o">$</span><span class="n">total_area</span><span class="w"> </span><span class="o">%||%</span><span class="w"> </span><span class="kc">NA</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">      </span><span class="p">)</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="p">})</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">  </span><span class="p">})</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="p">})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">jsonlite</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nf">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nf">library</span><span class="p">(</span><span class="n">purrr</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">paths</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list.files</span><span class="p">(</span><span class="s">"results/json"</span><span class="p">,</span><span class="w"> </span><span class="n">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\\.json$"</span><span class="p">,</span><span class="w"> </span><span class="n">full.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">records</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span><span class="w"> </span><span class="n">fromJSON</span><span class="p">,</span><span class="w"> </span><span class="n">simplifyVector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># One row for each scar, for the full assemblage</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">scars_long</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">map_dfr</span><span class="p">(</span><span class="n">records</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="nf">map_dfr</span><span class="p">(</span><span class="n">rec</span><span class="o">$</span><span class="n">surfaces</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">surface</span><span class="o">$</span><span class="n">features</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="kr">return</span><span class="p">(</span><span class="kc">NULL</span><span class="p">)</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="nf">map_dfr</span><span class="p">(</span><span class="n">surface</span><span class="o">$</span><span class="n">features</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">feat</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">      </span><span class="nf">tibble</span><span class="p">(</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">        </span><span class="n">image_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rec</span><span class="o">$</span><span class="n">image_id</span><span class="p">,</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">        </span><span class="n">surface_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">surface</span><span class="o">$</span><span class="n">surface_type</span><span class="p">,</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">        </span><span class="n">surface_feature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">feat</span><span class="o">$</span><span class="n">surface_feature</span><span class="w"> </span><span class="o">%||%</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">        </span><span class="n">total_area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">feat</span><span class="o">$</span><span class="n">total_area</span><span class="w"> </span><span class="o">%||%</span><span class="w"> </span><span class="kc">NA</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w">      </span><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w">    </span><span class="p">})</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="w">  </span><span class="p">})</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="p">})</span>
 </code></pre></div>
-<h2 id="when-to-use-which">When to use which<a class="headerlink" href="#when-to-use-which" title="Permanent link">&para;</a></h2>
+<h2 id="which-format-for-which-task">Which format for which task<a class="headerlink" href="#which-format-for-which-task" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1273,27 +1401,27 @@
 </thead>
 <tbody>
 <tr>
-<td>Cross-assemblage statistics (e.g. mean scar area by site)</td>
+<td>Statistics across an assemblage (for example, the mean scar area for each site)</td>
 <td>CSV</td>
 </tr>
 <tr>
-<td>Compare a single lithic's full structure</td>
+<td>The full structure of one lithic</td>
 <td>JSON</td>
 </tr>
 <tr>
-<td>Feed a relational database or stats package</td>
+<td>A database, or a statistics package such as SPSS</td>
 <td>CSV</td>
 </tr>
 <tr>
-<td>Build a per-lithic web view</td>
+<td>A web page for one lithic</td>
 <td>JSON</td>
 </tr>
 <tr>
-<td>Need nested structure (surface → features) preserved</td>
+<td>The nested structure (surface → features)</td>
 <td>JSON</td>
 </tr>
 <tr>
-<td>Want everything in one DataFrame for ggplot/plotnine</td>
+<td>One data frame for ggplot or plotnine</td>
 <td>CSV</td>
 </tr>
 </tbody>
@@ -1355,10 +1483,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "2.0.0"}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
